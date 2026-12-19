@@ -21,6 +21,15 @@
       padding: 20px;
       text-align: center;
       user-select: none;
+      overflow-x: hidden;
+    }
+    .stage-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #matrixButterfly {
       width: 440px;
@@ -62,7 +71,7 @@
       outline: none;
       text-transform: uppercase;
       letter-spacing: 2px;
-      transition: border-color 0.3s, box-shadow 0.3s;
+      transition: border-color 0.3s ease, color 0.3s ease;
     }
     input::placeholder {
       color: #555555;
@@ -80,7 +89,7 @@
       font-size: 13px;
       letter-spacing: 3px;
       cursor: pointer;
-      transition: background 0.3s, border-color 0.3s, color 0.3s;
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
     button:hover {
       background: #222222;
@@ -96,10 +105,91 @@
       color: #ff4444 !important;
       animation: shake 0.3s ease;
     }
-    .success {
-      border-color: #00ff66 !important;
+    .text-success {
       color: #00ff66 !important;
-      box-shadow: 0 0 12px rgba(0, 255, 102, 0.3);
+      border-color: #333333 !important;
+    }
+
+    /* Animasi CSS Smooth Stage II */
+    .orbit-wrapper {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSmooth 4.5s ease-in-out infinite;
+    }
+    .ring-outer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 1px dashed #3a3a3a;
+      border-radius: 50%;
+      animation: spinSlow 28s linear infinite;
+    }
+    .ring-inner {
+      position: absolute;
+      width: 134px;
+      height: 134px;
+      border: 1px solid #262626;
+      border-radius: 50%;
+      animation: spinReverse 18s linear infinite;
+    }
+    .ring-inner::before, .ring-inner::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #00ff66;
+      border-radius: 50%;
+      top: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px #00ff66;
+    }
+    .ring-inner::after {
+      top: auto;
+      bottom: -3px;
+    }
+    .core-glyph {
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: #ffffff;
+      z-index: 2;
+    }
+    .cipher-grid {
+      margin-top: 22px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cipher-node {
+      border: 1px solid #2a2a2a;
+      background: #070707;
+      padding: 10px 14px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #bdbdbd;
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .cipher-node:hover {
+      transform: translateY(-3px);
+      border-color: #555555;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatSmooth {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
   </style>
 </head>
@@ -111,23 +201,49 @@
     01001001 01001101 01000001 01000111 01001111
   -->
 
-  <canvas id="matrixButterfly" width="460" height="350"></canvas>
+  <div id="stage1" class="stage-container">
+    <canvas id="matrixButterfly" width="460" height="350"></canvas>
 
-  <p>
-    Hello.<br><br>
-    We are looking for highly intelligent individuals. To find them, we have devised a test.<br><br>
-    There is a message hidden in this page. Find it, and it will lead you on the road to finding us. We look forward to meeting the few that will make it all the way through.<br><br>
-    Good luck.
-  </p>
+    <p>
+      Hello.<br><br>
+      We are looking for highly intelligent individuals. To find them, we have devised a test.<br><br>
+      There is a message hidden in this page. Find it, and it will lead you on the road to finding us. We look forward to meeting the few that will make it all the way through.<br><br>
+      Good luck.
+    </p>
 
-  <div class="signature">4099</div>
+    <div class="signature">4099</div>
 
-  <div class="input-box">
-    <input type="text" id="keyInput" placeholder="ENTER KEY" autocomplete="off">
-    <button id="verifyBtn" onclick="checkKey()">VERIFY</button>
+    <div class="input-box">
+      <input type="text" id="keyInput1" placeholder="ENTER KEY" autocomplete="off">
+      <button id="verifyBtn1" onclick="checkStage1()">VERIFY</button>
+    </div>
   </div>
 
-  <!-- HEX CLUE FOR STAGE 02: 4C 45 50 49 44 4F 50 54 45 52 41 -->
+  <div id="stage2" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <div class="orbit-wrapper">
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <div class="core-glyph">4099</div>
+    </div>
+
+    <p>
+      As a butterfly mirrors its left wing upon its right, true primes reflect their own symmetry.<br><br>
+      Observe the coordinates of the scales below and enter the mirrored prime reflection.
+    </p>
+
+    <div class="cipher-grid">
+      <div class="cipher-node">W-04 : 40</div>
+      <div class="cipher-node">W-06 : 99</div>
+      <div class="cipher-node">AXIS : ?</div>
+    </div>
+
+    <div class="input-box">
+      <input type="text" id="keyInput2" placeholder="ENTER KEY" autocomplete="off">
+      <button id="verifyBtn2" onclick="checkStage2()">VERIFY</button>
+    </div>
+  </div>
+
+  <!-- EMIRP SYMMETRY: 4099 <-> 9904 -->
 
   <script>
     const canvas = document.getElementById("matrixButterfly");
@@ -229,29 +345,60 @@
       }
     }
 
-    setInterval(renderMatrix, 110);
+    const matrixLoop = setInterval(renderMatrix, 110);
     renderMatrix();
 
-    function checkKey() {
-      const input = document.getElementById("keyInput");
-      const btn = document.getElementById("verifyBtn");
+    function checkStage1() {
+      const input = document.getElementById("keyInput1");
       const val = input.value.trim().toUpperCase();
 
-      input.classList.remove("error", "success");
-      btn.classList.remove("error", "success");
+      input.classList.remove("error", "text-success");
       void input.offsetWidth;
 
       if (val === "IMAGO") {
-        input.classList.add("success");
-        btn.classList.add("success");
-        btn.textContent = "VERIFIED";
+        input.classList.add("text-success");
+        input.readOnly = true;
+        setTimeout(() => {
+          clearInterval(matrixLoop);
+          const s1 = document.getElementById("stage1");
+          const s2 = document.getElementById("stage2");
+          s1.style.opacity = "0";
+          s1.style.transform = "translateY(-12px)";
+          setTimeout(() => {
+            s1.style.display = "none";
+            s2.style.display = "flex";
+            history.replaceState({ stage: 2 }, "", "#sector-ii");
+            setTimeout(() => {
+              s2.style.opacity = "1";
+              s2.style.transform = "translateY(0)";
+            }, 50);
+          }, 700);
+        }, 950);
       } else {
         input.classList.add("error");
       }
     }
 
-    document.getElementById("keyInput").addEventListener("keypress", function(e) {
-      if (e.key === "Enter") checkKey();
+    function checkStage2() {
+      const input = document.getElementById("keyInput2");
+      const val = input.value.trim().toUpperCase();
+
+      input.classList.remove("error", "text-success");
+      void input.offsetWidth;
+
+      if (val === "9904") {
+        input.classList.add("text-success");
+        input.readOnly = true;
+      } else {
+        input.classList.add("error");
+      }
+    }
+
+    document.getElementById("keyInput1").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkStage1();
+    });
+    document.getElementById("keyInput2").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkStage2();
     });
   </script>
 </body>
