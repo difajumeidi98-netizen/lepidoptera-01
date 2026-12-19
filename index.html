@@ -23,11 +23,11 @@
       user-select: none;
     }
     #matrixButterfly {
-      width: 320px;
-      max-width: 92vw;
+      width: 440px;
+      max-width: 96vw;
       height: auto;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.35));
+      margin-bottom: 22px;
+      filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.3));
     }
     p {
       max-width: 520px;
@@ -37,11 +37,10 @@
       margin: 0;
     }
     .signature {
-      margin-top: 18px;
+      margin-top: 20px;
       font-weight: bold;
-      color: #00ff66;
+      color: #ffffff;
       letter-spacing: 4px;
-      text-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
     }
     .input-box {
       margin-top: 28px;
@@ -53,9 +52,9 @@
     }
     input {
       width: 100%;
-      background: #050a06;
-      border: 1px solid #1f3d28;
-      color: #00ff66;
+      background: #0a0a0a;
+      border: 1px solid #333333;
+      color: #ffffff;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 14px;
@@ -66,16 +65,16 @@
       transition: border-color 0.3s, box-shadow 0.3s;
     }
     input::placeholder {
-      color: #2c5e3b;
+      color: #555555;
     }
     input:focus {
-      border-color: #00ff66;
+      border-color: #ffffff;
     }
     button {
       width: 100%;
-      background: #08120a;
-      border: 1px solid #264d32;
-      color: #b8ffd0;
+      background: #111111;
+      border: 1px solid #444444;
+      color: #ffffff;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 13px;
@@ -84,8 +83,8 @@
       transition: background 0.3s, border-color 0.3s, color 0.3s;
     }
     button:hover {
-      background: #0f2414;
-      border-color: #00ff66;
+      background: #222222;
+      border-color: #777777;
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -100,7 +99,7 @@
     .success {
       border-color: #00ff66 !important;
       color: #00ff66 !important;
-      box-shadow: 0 0 12px rgba(0, 255, 102, 0.35);
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.3);
     }
   </style>
 </head>
@@ -112,7 +111,7 @@
     01001001 01001101 01000001 01000111 01001111
   -->
 
-  <canvas id="matrixButterfly" width="320" height="210"></canvas>
+  <canvas id="matrixButterfly" width="460" height="350"></canvas>
 
   <p>
     Hello.<br><br>
@@ -184,15 +183,15 @@
         octx.restore();
       }
 
-      drawButterfly(160, 76, 1.85);
-      drawButterfly(78, 168, 0.72);
-      drawButterfly(242, 168, 0.72);
+      drawButterfly(230, 118, 2.85);
+      drawButterfly(85, 290, 0.85);
+      drawButterfly(375, 290, 0.85);
 
       return octx.getImageData(0, 0, canvas.width, canvas.height).data;
     }
 
     const maskData = createMask();
-    const cell = 6;
+    const cell = 7;
     const cols = Math.floor(canvas.width / cell);
     const rows = Math.floor(canvas.height / cell);
     const grid = [];
@@ -215,7 +214,7 @@
 
     function renderMatrix() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = "bold 7px Courier New, monospace";
+      ctx.font = "bold 8px Courier New, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
