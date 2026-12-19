@@ -234,15 +234,43 @@
       0%, 100% { opacity: 0.35; r: 2.2; }
       50% { opacity: 1; r: 3.4; }
     }
+
+    /* Panel Generator Hash (Hanya muncul via #keygen) */
+    #keygenPanel {
+      display: none;
+      border: 1px solid #333;
+      background: #080808;
+      padding: 16px;
+      margin-bottom: 24px;
+      width: 320px;
+      max-width: 94vw;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #hashOut {
+      font-size: 11px;
+      color: #00ff66;
+      word-break: break-all;
+      user-select: all;
+      padding: 8px;
+      border: 1px dashed #2a2a2a;
+      min-height: 36px;
+    }
   </style>
 </head>
 <body>
 
   <!-- 
     THE FIRST STEP IS ALWAYS HIDDEN IN PLAIN SIGHT.
-    DECODE THE BINARY TO PROCEED:
     01001001 01001101 01000001 01000111 01001111
   -->
+
+  <div id="keygenPanel">
+    <div style="font-size: 12px; letter-spacing: 2px; color: #fff;">SALTED SHA-256 GENERATOR</div>
+    <input type="text" id="genInput" placeholder="TYPE KEY TO HASH" oninput="generateHash()">
+    <div id="hashOut">HASH WILL APPEAR HERE</div>
+    <button onclick="copyHash()">COPY HASH</button>
+  </div>
 
   <div id="stage1" class="stage-container">
     <canvas id="matrixButterfly" width="460" height="350"></canvas>
@@ -285,19 +313,15 @@
       <button id="verifyBtn2" onclick="checkStage2()">VERIFY</button>
     </div>
   </div>
-
-  <div id="stage3" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <div id="stage3" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
     <svg id="venationSvg" class="venation-svg" viewBox="0 0 240 150" xmlns="http://w3.org">
       <line x1="120" y1="32" x2="120" y2="118" stroke="#666" stroke-width="1.5"/>
-      <!-- Left Wing Outline & Veins -->
       <path class="wing-outline" d="M118 46 C78 10, 18 18, 24 66 C28 92, 68 88, 118 76 Z"/>
       <path class="wing-outline" d="M118 78 C74 84, 38 118, 62 136 C84 150, 110 116, 118 96 Z"/>
       <path class="wing-vein" d="M118 54 L42 38 M118 60 L30 62 M118 68 L48 80 M118 84 L58 122 M118 90 L76 134"/>
-      <!-- Right Wing Outline & Veins -->
       <path class="wing-outline" d="M122 46 C162 10, 222 18, 216 66 C212 92, 172 88, 122 76 Z"/>
       <path class="wing-outline" d="M122 78 C166 84, 202 118, 178 136 C156 150, 130 116, 122 96 Z"/>
       <path class="wing-vein" d="M122 54 L198 38 M122 60 L210 62 M122 68 L192 80 M122 84 L182 122 M122 90 L164 134"/>
-      <!-- 5 Venation Nodes -->
       <circle class="vein-node" cx="42" cy="38" r="2.5"/>
       <circle class="vein-node" cx="30" cy="62" r="2.5"/>
       <circle class="vein-node" cx="120" cy="46" r="2.5"/>
@@ -307,15 +331,15 @@
 
     <p>
       Every vein carries the memory of the origin.<br><br>
-      Those who remember our first words can trace the five nodes below using [Paragraph : Word : Letter].
+      Those who remember our first words can trace the five nodes below.
     </p>
 
     <div class="cipher-grid">
-      <div class="cipher-node">N1 [ 2 : 10 : 4 ]</div>
-      <div class="cipher-node">N2 [ 2 : 3 : 2 ]</div>
-      <div class="cipher-node">N3 [ 3 : 18 : 1 ]</div>
+      <div class="cipher-node">N1 [ 2 : 3 : 7 ]</div>
+      <div class="cipher-node">N2 [ 3 : 14 : 1 ]</div>
+      <div class="cipher-node">N3 [ 2 : 5 : 6 ]</div>
       <div class="cipher-node">N4 [ 3 : 8 : 1 ]</div>
-      <div class="cipher-node">N5 [ 1 : 1 : 1 ]</div>
+      <div class="cipher-node">N5 [ 3 : 36 : 2 ]</div>
     </div>
 
     <div class="input-box">
@@ -324,9 +348,40 @@
     </div>
   </div>
 
-  <!-- VENATION CIPHER ORIGIN: STAGE I OPENING TEXT -->
-
   <script>
+    const HASH_STAGE_1 = "PASTE_HASH_IMAGO_HERE";
+    const HASH_STAGE_2 = "PASTE_HASH_9904_HERE";
+    const HASH_STAGE_3 = "PASTE_HASH_GLYPH_HERE";
+
+    async function sha256Salted(text) {
+      const data = new TextEncoder().encode("4099:" + text.trim().toUpperCase());
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    if (window.location.hash === "#keygen") {
+      document.getElementById("keygenPanel").style.display = "flex";
+    }
+
+    async function generateHash() {
+      const raw = document.getElementById("genInput").value;
+      const out = document.getElementById("hashOut");
+      if (!raw.trim()) {
+        out.textContent = "HASH WILL APPEAR HERE";
+        return;
+      }
+      out.textContent = await sha256Salted(raw);
+    }
+
+    function copyHash() {
+      const text = document.getElementById("hashOut").textContent;
+      if (text && text !== "HASH WILL APPEAR HERE") {
+        navigator.clipboard.writeText(text);
+      }
+    }
+
     const canvas = document.getElementById("matrixButterfly");
     const ctx = canvas.getContext("2d");
 
@@ -386,8 +441,7 @@
 
       return octx.getImageData(0, 0, canvas.width, canvas.height).data;
     }
-
-    const maskData = createMask();
+        const maskData = createMask();
     const cell = 7;
     const cols = Math.floor(canvas.width / cell);
     const rows = Math.floor(canvas.height / cell);
@@ -446,13 +500,13 @@
       }, 700);
     }
 
-    function checkStage1() {
+    async function checkStage1() {
       const input = document.getElementById("keyInput1");
-      const val = input.value.trim().toUpperCase();
+      const digest = await sha256Salted(input.value);
       input.classList.remove("error", "text-success");
       void input.offsetWidth;
 
-      if (val === "IMAGO") {
+      if (digest === HASH_STAGE_1) {
         input.classList.add("text-success");
         input.readOnly = true;
         setTimeout(() => {
@@ -464,13 +518,13 @@
       }
     }
 
-    function checkStage2() {
+    async function checkStage2() {
       const input = document.getElementById("keyInput2");
-      const val = input.value.trim().toUpperCase();
+      const digest = await sha256Salted(input.value);
       input.classList.remove("error", "text-success");
       void input.offsetWidth;
 
-      if (val === "9904") {
+      if (digest === HASH_STAGE_2) {
         input.classList.add("text-success");
         input.readOnly = true;
         setTimeout(() => {
@@ -483,13 +537,13 @@
       }
     }
 
-    function checkStage3() {
+    async function checkStage3() {
       const input = document.getElementById("keyInput3");
-      const val = input.value.trim().toUpperCase();
+      const digest = await sha256Salted(input.value);
       input.classList.remove("error", "text-success");
       void input.offsetWidth;
 
-      if (val === "MORPH") {
+      if (digest === HASH_STAGE_3) {
         input.classList.add("text-success");
         input.readOnly = true;
       } else {
