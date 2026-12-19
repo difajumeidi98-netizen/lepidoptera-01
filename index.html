@@ -22,44 +22,29 @@
       text-align: center;
       user-select: none;
     }
-    svg {
-      width: 140px;
-      height: 140px;
-      fill: #ffffff;
-      margin-bottom: 24px;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
-      overflow: visible;
-    }
-    .wing-left {
-      transform-origin: 50px 52px;
-      animation: flapLeft 3.2s ease-in-out infinite;
-    }
-    .wing-right {
-      transform-origin: 50px 52px;
-      animation: flapRight 3.2s ease-in-out infinite;
-    }
-    @keyframes flapLeft {
-      0%, 100% { transform: scaleX(1); }
-      50% { transform: scaleX(0.32); }
-    }
-    @keyframes flapRight {
-      0%, 100% { transform: scaleX(1); }
-      50% { transform: scaleX(0.32); }
+    #matrixButterfly {
+      width: 320px;
+      max-width: 92vw;
+      height: auto;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.35));
     }
     p {
       max-width: 520px;
       line-height: 1.7;
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 0.5px;
+      margin: 0;
     }
     .signature {
       margin-top: 18px;
       font-weight: bold;
-      color: #ffffff;
+      color: #00ff66;
       letter-spacing: 4px;
+      text-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
     }
     .input-box {
-      margin-top: 32px;
+      margin-top: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -68,8 +53,8 @@
     }
     input {
       width: 100%;
-      background: #0a0a0a;
-      border: 1px solid #333;
+      background: #050a06;
+      border: 1px solid #1f3d28;
       color: #00ff66;
       padding: 10px 12px;
       font-family: inherit;
@@ -80,14 +65,17 @@
       letter-spacing: 2px;
       transition: border-color 0.3s, box-shadow 0.3s;
     }
+    input::placeholder {
+      color: #2c5e3b;
+    }
     input:focus {
-      border-color: #ffffff;
+      border-color: #00ff66;
     }
     button {
       width: 100%;
-      background: #111;
-      border: 1px solid #444;
-      color: #fff;
+      background: #08120a;
+      border: 1px solid #264d32;
+      color: #b8ffd0;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 13px;
@@ -96,8 +84,8 @@
       transition: background 0.3s, border-color 0.3s, color 0.3s;
     }
     button:hover {
-      background: #222;
-      border-color: #777;
+      background: #0f2414;
+      border-color: #00ff66;
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -106,12 +94,13 @@
     }
     .error {
       border-color: #ff3333 !important;
+      color: #ff4444 !important;
       animation: shake 0.3s ease;
     }
     .success {
       border-color: #00ff66 !important;
       color: #00ff66 !important;
-      box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.35);
     }
   </style>
 </head>
@@ -123,18 +112,7 @@
     01001001 01001101 01000001 01000111 01001111
   -->
 
-  <svg viewBox="0 0 100 100" xmlns="http://w3.org">
-    <path d="M50 35 C47 25, 45 20, 42 15 M50 35 C53 25, 55 20, 58 15" stroke="#fff" stroke-width="1.5" fill="none"/>
-    <ellipse cx="50" cy="52" rx="2.5" ry="18"/>
-    <g class="wing-left">
-      <path d="M48 42 C30 20, 8 25, 12 48 C15 62, 35 58, 48 52 Z"/>
-      <path d="M48 54 C32 58, 18 75, 28 85 C38 92, 46 75, 48 64 Z"/>
-    </g>
-    <g class="wing-right">
-      <path d="M52 42 C70 20, 92 25, 88 48 C85 62, 65 58, 52 52 Z"/>
-      <path d="M52 54 C68 58, 82 75, 72 85 C62 92, 54 75, 52 64 Z"/>
-    </g>
-  </svg>
+  <canvas id="matrixButterfly" width="320" height="210"></canvas>
 
   <p>
     Hello.<br><br>
@@ -153,11 +131,113 @@
   <!-- HEX CLUE FOR STAGE 02: 4C 45 50 49 44 4F 50 54 45 52 41 -->
 
   <script>
+    const canvas = document.getElementById("matrixButterfly");
+    const ctx = canvas.getContext("2d");
+
+    function createMask() {
+      const off = document.createElement("canvas");
+      off.width = canvas.width;
+      off.height = canvas.height;
+      const octx = off.getContext("2d");
+      octx.fillStyle = "#ffffff";
+      octx.strokeStyle = "#ffffff";
+
+      function drawButterfly(cx, cy, s) {
+        octx.save();
+        octx.translate(cx, cy);
+        octx.scale(s, s);
+        octx.beginPath();
+        octx.moveTo(0, -15);
+        octx.quadraticCurveTo(-5, -28, -10, -35);
+        octx.moveTo(0, -15);
+        octx.quadraticCurveTo(5, -28, 10, -35);
+        octx.lineWidth = 2;
+        octx.stroke();
+
+        octx.beginPath();
+        octx.ellipse(0, 2, 3, 20, 0, 0, Math.PI * 2);
+        octx.fill();
+
+        octx.beginPath();
+        octx.moveTo(-2, -10);
+        octx.bezierCurveTo(-24, -36, -54, -28, -48, -2);
+        octx.bezierCurveTo(-44, 14, -18, 10, -2, 2);
+        octx.fill();
+
+        octx.beginPath();
+        octx.moveTo(2, -10);
+        octx.bezierCurveTo(24, -36, 54, -28, 48, -2);
+        octx.bezierCurveTo(44, 14, 18, 10, 2, 2);
+        octx.fill();
+
+        octx.beginPath();
+        octx.moveTo(-2, 4);
+        octx.bezierCurveTo(-22, 10, -38, 30, -26, 42);
+        octx.bezierCurveTo(-14, 50, -4, 30, -2, 16);
+        octx.fill();
+
+        octx.beginPath();
+        octx.moveTo(2, 4);
+        octx.bezierCurveTo(22, 10, 38, 30, 26, 42);
+        octx.bezierCurveTo(14, 50, 4, 30, 2, 16);
+        octx.fill();
+        octx.restore();
+      }
+
+      drawButterfly(160, 76, 1.85);
+      drawButterfly(78, 168, 0.72);
+      drawButterfly(242, 168, 0.72);
+
+      return octx.getImageData(0, 0, canvas.width, canvas.height).data;
+    }
+
+    const maskData = createMask();
+    const cell = 6;
+    const cols = Math.floor(canvas.width / cell);
+    const rows = Math.floor(canvas.height / cell);
+    const grid = [];
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const px = c * cell + 3;
+        const py = r * cell + 3;
+        const idx = (py * canvas.width + px) * 4;
+        if (maskData[idx + 3] > 100) {
+          grid.push({
+            x: px,
+            y: py,
+            bit: Math.random() > 0.5 ? "1" : "0",
+            bright: Math.random() > 0.75
+          });
+        }
+      }
+    }
+
+    function renderMatrix() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "bold 7px Courier New, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = 0; i < grid.length; i++) {
+        const p = grid[i];
+        if (Math.random() < 0.08) {
+          p.bit = p.bit === "1" ? "0" : "1";
+          p.bright = Math.random() > 0.75;
+        }
+        ctx.fillStyle = p.bright ? "#aaffcc" : "#00ff66";
+        ctx.fillText(p.bit, p.x, p.y);
+      }
+    }
+
+    setInterval(renderMatrix, 110);
+    renderMatrix();
+
     function checkKey() {
       const input = document.getElementById("keyInput");
       const btn = document.getElementById("verifyBtn");
       const val = input.value.trim().toUpperCase();
-      
+
       input.classList.remove("error", "success");
       btn.classList.remove("error", "success");
       void input.offsetWidth;
