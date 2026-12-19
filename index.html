@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>4099</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       background-color: #000000;
       color: #d4d4d4;
@@ -25,6 +28,23 @@
       fill: #ffffff;
       margin-bottom: 24px;
       filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+      overflow: visible;
+    }
+    .wing-left {
+      transform-origin: 50px 52px;
+      animation: flapLeft 3.2s ease-in-out infinite;
+    }
+    .wing-right {
+      transform-origin: 50px 52px;
+      animation: flapRight 3.2s ease-in-out infinite;
+    }
+    @keyframes flapLeft {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.32); }
+    }
+    @keyframes flapRight {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.32); }
     }
     p {
       max-width: 520px;
@@ -41,38 +61,57 @@
     .input-box {
       margin-top: 32px;
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 240px;
     }
     input {
+      width: 100%;
       background: #0a0a0a;
       border: 1px solid #333;
       color: #00ff66;
-      padding: 10px 14px;
+      padding: 10px 12px;
       font-family: inherit;
       font-size: 14px;
+      text-align: center;
       outline: none;
       text-transform: uppercase;
       letter-spacing: 2px;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
     input:focus {
       border-color: #ffffff;
     }
     button {
+      width: 100%;
       background: #111;
       border: 1px solid #444;
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 12px;
       font-family: inherit;
+      font-size: 13px;
+      letter-spacing: 3px;
       cursor: pointer;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
     }
     button:hover {
       background: #222;
+      border-color: #777;
     }
-    #status {
-      margin-top: 14px;
-      font-size: 13px;
-      color: #ff4444;
-      min-height: 18px;
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .error {
+      border-color: #ff3333 !important;
+      animation: shake 0.3s ease;
+    }
+    .success {
+      border-color: #00ff66 !important;
+      color: #00ff66 !important;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
     }
   </style>
 </head>
@@ -87,10 +126,14 @@
   <svg viewBox="0 0 100 100" xmlns="http://w3.org">
     <path d="M50 35 C47 25, 45 20, 42 15 M50 35 C53 25, 55 20, 58 15" stroke="#fff" stroke-width="1.5" fill="none"/>
     <ellipse cx="50" cy="52" rx="2.5" ry="18"/>
-    <path d="M48 42 C30 20, 8 25, 12 48 C15 62, 35 58, 48 52 Z"/>
-    <path d="M52 42 C70 20, 92 25, 88 48 C85 62, 65 58, 52 52 Z"/>
-    <path d="M48 54 C32 58, 18 75, 28 85 C38 92, 46 75, 48 64 Z"/>
-    <path d="M52 54 C68 58, 82 75, 72 85 C62 92, 54 75, 52 64 Z"/>
+    <g class="wing-left">
+      <path d="M48 42 C30 20, 8 25, 12 48 C15 62, 35 58, 48 52 Z"/>
+      <path d="M48 54 C32 58, 18 75, 28 85 C38 92, 46 75, 48 64 Z"/>
+    </g>
+    <g class="wing-right">
+      <path d="M52 42 C70 20, 92 25, 88 48 C85 62, 65 58, 52 52 Z"/>
+      <path d="M52 54 C68 58, 82 75, 72 85 C62 92, 54 75, 52 64 Z"/>
+    </g>
   </svg>
 
   <p>
@@ -103,27 +146,34 @@
   <div class="signature">4099</div>
 
   <div class="input-box">
-    <input type="text" id="keyInput" placeholder="ENTER KEY..." autocomplete="off">
-    <button onclick="checkKey()">VERIFY</button>
+    <input type="text" id="keyInput" placeholder="ENTER KEY" autocomplete="off">
+    <button id="verifyBtn" onclick="checkKey()">VERIFY</button>
   </div>
-  <div id="status"></div>
 
   <!-- HEX CLUE FOR STAGE 02: 4C 45 50 49 44 4F 50 54 45 52 41 -->
 
   <script>
     function checkKey() {
-      const val = document.getElementById("keyInput").value.trim().toUpperCase();
-      const status = document.getElementById("status");
+      const input = document.getElementById("keyInput");
+      const btn = document.getElementById("verifyBtn");
+      const val = input.value.trim().toUpperCase();
       
-      // Kunci biner: IMAGO
+      input.classList.remove("error", "success");
+      btn.classList.remove("error", "success");
+      void input.offsetWidth;
+
       if (val === "IMAGO") {
-        status.style.color = "#00ff66";
-        status.textContent = "STAGE 01 CLEARED. PREPARING STAGE 02...";
+        input.classList.add("success");
+        btn.classList.add("success");
+        btn.textContent = "VERIFIED";
       } else {
-        status.style.color = "#ff4444";
-        status.textContent = "ACCESS DENIED.";
+        input.classList.add("error");
       }
     }
+
+    document.getElementById("keyInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkKey();
+    });
   </script>
 </body>
 </html>
