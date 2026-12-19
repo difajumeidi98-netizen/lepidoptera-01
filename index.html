@@ -162,14 +162,15 @@
     .cipher-grid {
       margin-top: 22px;
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
+      max-width: 520px;
     }
     .cipher-node {
       border: 1px solid #2a2a2a;
       background: #070707;
-      padding: 10px 14px;
+      padding: 10px 13px;
       font-size: 13px;
       letter-spacing: 2px;
       color: #bdbdbd;
@@ -190,6 +191,48 @@
     @keyframes floatSmooth {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-8px); }
+    }
+
+    /* Animasi CSS Venasi Sayap Stage III */
+    .venation-svg {
+      width: 240px;
+      height: 150px;
+      margin-bottom: 20px;
+      overflow: visible;
+    }
+    .wing-outline {
+      fill: none;
+      stroke: #444444;
+      stroke-width: 1.2;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+    }
+    .wing-vein {
+      fill: none;
+      stroke: #777777;
+      stroke-width: 0.9;
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+    }
+    .venation-active .wing-outline {
+      animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .venation-active .wing-vein {
+      animation: drawLine 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    }
+    .vein-node {
+      fill: #00ff66;
+      opacity: 0;
+    }
+    .venation-active .vein-node {
+      animation: pulseNode 3s ease-in-out 1.4s infinite;
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseNode {
+      0%, 100% { opacity: 0.35; r: 2.2; }
+      50% { opacity: 1; r: 3.4; }
     }
   </style>
 </head>
@@ -243,7 +286,45 @@
     </div>
   </div>
 
-  <!-- EMIRP SYMMETRY: 4099 <-> 9904 -->
+  <div id="stage3" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <svg id="venationSvg" class="venation-svg" viewBox="0 0 240 150" xmlns="http://w3.org">
+      <line x1="120" y1="32" x2="120" y2="118" stroke="#666" stroke-width="1.5"/>
+      <!-- Left Wing Outline & Veins -->
+      <path class="wing-outline" d="M118 46 C78 10, 18 18, 24 66 C28 92, 68 88, 118 76 Z"/>
+      <path class="wing-outline" d="M118 78 C74 84, 38 118, 62 136 C84 150, 110 116, 118 96 Z"/>
+      <path class="wing-vein" d="M118 54 L42 38 M118 60 L30 62 M118 68 L48 80 M118 84 L58 122 M118 90 L76 134"/>
+      <!-- Right Wing Outline & Veins -->
+      <path class="wing-outline" d="M122 46 C162 10, 222 18, 216 66 C212 92, 172 88, 122 76 Z"/>
+      <path class="wing-outline" d="M122 78 C166 84, 202 118, 178 136 C156 150, 130 116, 122 96 Z"/>
+      <path class="wing-vein" d="M122 54 L198 38 M122 60 L210 62 M122 68 L192 80 M122 84 L182 122 M122 90 L164 134"/>
+      <!-- 5 Venation Nodes -->
+      <circle class="vein-node" cx="42" cy="38" r="2.5"/>
+      <circle class="vein-node" cx="30" cy="62" r="2.5"/>
+      <circle class="vein-node" cx="120" cy="46" r="2.5"/>
+      <circle class="vein-node" cx="210" cy="62" r="2.5"/>
+      <circle class="vein-node" cx="198" cy="38" r="2.5"/>
+    </svg>
+
+    <p>
+      Every vein carries the memory of the origin.<br><br>
+      Those who remember our first words can trace the five nodes below using [Paragraph : Word : Letter].
+    </p>
+
+    <div class="cipher-grid">
+      <div class="cipher-node">N1 [ 2 : 10 : 4 ]</div>
+      <div class="cipher-node">N2 [ 2 : 3 : 2 ]</div>
+      <div class="cipher-node">N3 [ 3 : 18 : 1 ]</div>
+      <div class="cipher-node">N4 [ 3 : 8 : 1 ]</div>
+      <div class="cipher-node">N5 [ 1 : 1 : 1 ]</div>
+    </div>
+
+    <div class="input-box">
+      <input type="text" id="keyInput3" placeholder="ENTER KEY" autocomplete="off">
+      <button id="verifyBtn3" onclick="checkStage3()">VERIFY</button>
+    </div>
+  </div>
+
+  <!-- VENATION CIPHER ORIGIN: STAGE I OPENING TEXT -->
 
   <script>
     const canvas = document.getElementById("matrixButterfly");
@@ -348,10 +429,26 @@
     const matrixLoop = setInterval(renderMatrix, 110);
     renderMatrix();
 
+    function transitionStage(currentId, nextId, hashName, onEnter) {
+      const curr = document.getElementById(currentId);
+      const next = document.getElementById(nextId);
+      curr.style.opacity = "0";
+      curr.style.transform = "translateY(-12px)";
+      setTimeout(() => {
+        curr.style.display = "none";
+        next.style.display = "flex";
+        history.replaceState({ stage: nextId }, "", hashName);
+        if (onEnter) onEnter();
+        setTimeout(() => {
+          next.style.opacity = "1";
+          next.style.transform = "translateY(0)";
+        }, 50);
+      }, 700);
+    }
+
     function checkStage1() {
       const input = document.getElementById("keyInput1");
       const val = input.value.trim().toUpperCase();
-
       input.classList.remove("error", "text-success");
       void input.offsetWidth;
 
@@ -360,19 +457,7 @@
         input.readOnly = true;
         setTimeout(() => {
           clearInterval(matrixLoop);
-          const s1 = document.getElementById("stage1");
-          const s2 = document.getElementById("stage2");
-          s1.style.opacity = "0";
-          s1.style.transform = "translateY(-12px)";
-          setTimeout(() => {
-            s1.style.display = "none";
-            s2.style.display = "flex";
-            history.replaceState({ stage: 2 }, "", "#sector-ii");
-            setTimeout(() => {
-              s2.style.opacity = "1";
-              s2.style.transform = "translateY(0)";
-            }, 50);
-          }, 700);
+          transitionStage("stage1", "stage2", "#sector-ii");
         }, 950);
       } else {
         input.classList.add("error");
@@ -382,11 +467,29 @@
     function checkStage2() {
       const input = document.getElementById("keyInput2");
       const val = input.value.trim().toUpperCase();
-
       input.classList.remove("error", "text-success");
       void input.offsetWidth;
 
       if (val === "9904") {
+        input.classList.add("text-success");
+        input.readOnly = true;
+        setTimeout(() => {
+          transitionStage("stage2", "stage3", "#sector-iii", () => {
+            document.getElementById("venationSvg").classList.add("venation-active");
+          });
+        }, 950);
+      } else {
+        input.classList.add("error");
+      }
+    }
+
+    function checkStage3() {
+      const input = document.getElementById("keyInput3");
+      const val = input.value.trim().toUpperCase();
+      input.classList.remove("error", "text-success");
+      void input.offsetWidth;
+
+      if (val === "MORPH") {
         input.classList.add("text-success");
         input.readOnly = true;
       } else {
@@ -399,6 +502,9 @@
     });
     document.getElementById("keyInput2").addEventListener("keypress", function(e) {
       if (e.key === "Enter") checkStage2();
+    });
+    document.getElementById("keyInput3").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkStage3();
     });
   </script>
 </body>
