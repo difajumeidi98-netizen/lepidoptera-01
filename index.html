@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4099</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #d4d4d4;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      user-select: none;
+    }
+    svg {
+      width: 140px;
+      height: 140px;
+      fill: #ffffff;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+    }
+    p {
+      max-width: 520px;
+      line-height: 1.7;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+    .signature {
+      margin-top: 18px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 4px;
+    }
+    .input-box {
+      margin-top: 32px;
+      display: flex;
+      gap: 8px;
+    }
+    input {
+      background: #0a0a0a;
+      border: 1px solid #333;
+      color: #00ff66;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    input:focus {
+      border-color: #ffffff;
+    }
+    button {
+      background: #111;
+      border: 1px solid #444;
+      color: #fff;
+      padding: 10px 16px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #222;
+    }
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #ff4444;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 
+    THE FIRST STEP IS ALWAYS HIDDEN IN PLAIN SIGHT.
+    DECODE THE BINARY TO PROCEED:
+    01001001 01001101 01000001 01000111 01001111
+  -->
+
+  <svg viewBox="0 0 100 100" xmlns="http://w3.org">
+    <path d="M50 35 C47 25, 45 20, 42 15 M50 35 C53 25, 55 20, 58 15" stroke="#fff" stroke-width="1.5" fill="none"/>
+    <ellipse cx="50" cy="52" rx="2.5" ry="18"/>
+    <path d="M48 42 C30 20, 8 25, 12 48 C15 62, 35 58, 48 52 Z"/>
+    <path d="M52 42 C70 20, 92 25, 88 48 C85 62, 65 58, 52 52 Z"/>
+    <path d="M48 54 C32 58, 18 75, 28 85 C38 92, 46 75, 48 64 Z"/>
+    <path d="M52 54 C68 58, 82 75, 72 85 C62 92, 54 75, 52 64 Z"/>
+  </svg>
+
+  <p>
+    Hello.<br><br>
+    We are looking for highly intelligent individuals. To find them, we have devised a test.<br><br>
+    There is a message hidden in this page. Find it, and it will lead you on the road to finding us. We look forward to meeting the few that will make it all the way through.<br><br>
+    Good luck.
+  </p>
+
+  <div class="signature">4099</div>
+
+  <div class="input-box">
+    <input type="text" id="keyInput" placeholder="ENTER KEY..." autocomplete="off">
+    <button onclick="checkKey()">VERIFY</button>
+  </div>
+  <div id="status"></div>
+
+  <!-- HEX CLUE FOR STAGE 02: 4C 45 50 49 44 4F 50 54 45 52 41 -->
+
+  <script>
+    function checkKey() {
+      const val = document.getElementById("keyInput").value.trim().toUpperCase();
+      const status = document.getElementById("status");
+      
+      // Kunci biner: IMAGO
+      if (val === "IMAGO") {
+        status.style.color = "#00ff66";
+        status.textContent = "STAGE 01 CLEARED. PREPARING STAGE 02...";
+      } else {
+        status.style.color = "#ff4444";
+        status.textContent = "ACCESS DENIED.";
+      }
+    }
+  </script>
+</body>
+</html>
