@@ -165,11 +165,112 @@
     }
   </style>
 </head>
+<body>
+
+  <!-- 
+    THE FIRST STEP IS ALWAYS HIDDEN IN PLAIN SIGHT.
+    01001001 01001101 01000001 01000111 01001111
+  -->
+
+  <div id="stage1" class="stage-container">
+    <canvas id="matrixButterfly" width="460" height="350"></canvas>
+    <p>
+      Hello.<br><br>
+      We are looking for highly intelligent individuals. To find them, we have devised a test.<br><br>
+      There is a message hidden in this page. Find it, and it will lead you on the road to finding us. We look forward to meeting the few that will make it all the way through.<br><br>
+      Good luck.
+    </p>
+    <div class="signature">4099</div>
+    <div class="input-box">
+      <input type="text" id="keyInput1" placeholder="ENTER KEY" autocomplete="off">
+      <button onclick="verify(1)">VERIFY</button>
+    </div>
+  </div>
+
+  <div id="stage2" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <div class="orbit-wrapper">
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <div class="core-glyph">4099</div>
+    </div>
+    <p>
+      As a butterfly mirrors its left wing upon its right, true primes reflect their own symmetry.<br><br>
+      Observe the coordinates of the scales below and enter the mirrored prime reflection.
+    </p>
+    <div class="cipher-grid">
+      <div class="cipher-node">W-04 : 40</div>
+      <div class="cipher-node">W-06 : 99</div>
+      <div class="cipher-node">AXIS : ?</div>
+    </div>
+    <div class="input-box">
+      <input type="text" id="keyInput2" placeholder="ENTER KEY" autocomplete="off">
+      <button onclick="verify(2)">VERIFY</button>
+    </div>
+  </div>
+
+  <div id="stage3" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <svg id="venationSvg" class="venation-svg" viewBox="0 0 240 150" xmlns="http://w3.org">
+      <line x1="120" y1="32" x2="120" y2="118" stroke="#666" stroke-width="1.5"/>
+      <path class="wing-outline" d="M118 46 C78 10, 18 18, 24 66 C28 92, 68 88, 118 76 Z"/>
+      <path class="wing-outline" d="M118 78 C74 84, 38 118, 62 136 C84 150, 110 116, 118 96 Z"/>
+      <path class="wing-vein" d="M118 54 L42 38 M118 60 L30 62 M118 68 L48 80 M118 84 L58 122 M118 90 L76 134"/>
+      <path class="wing-outline" d="M122 46 C162 10, 222 18, 216 66 C212 92, 172 88, 122 76 Z"/>
+      <path class="wing-outline" d="M122 78 C166 84, 202 118, 178 136 C156 150, 130 116, 122 96 Z"/>
+      <path class="wing-vein" d="M122 54 L198 38 M122 60 L210 62 M122 68 L192 80 M122 84 L182 122 M122 90 L164 134"/>
+      <circle class="vein-node" cx="42" cy="38" r="2.5"/>
+      <circle class="vein-node" cx="30" cy="62" r="2.5"/>
+      <circle class="vein-node" cx="120" cy="46" r="2.5"/>
+      <circle class="vein-node" cx="210" cy="62" r="2.5"/>
+      <circle class="vein-node" cx="198" cy="38" r="2.5"/>
+    </svg>
+    <p>
+      Every vein carries the memory of the origin.<br><br>
+      Those who remember our first words can trace the five nodes below.
+    </p>
+    <div class="cipher-grid">
+      <div class="cipher-node">N1 [ 2 : 3 : 7 ]</div>
+      <div class="cipher-node">N2 [ 3 : 14 : 1 ]</div>
+      <div class="cipher-node">N3 [ 2 : 5 : 6 ]</div>
+      <div class="cipher-node">N4 [ 3 : 8 : 1 ]</div>
+      <div class="cipher-node">N5 [ 3 : 36 : 2 ]</div>
+    </div>
+    <div class="input-box">
+      <input type="text" id="keyInput3" placeholder="ENTER KEY" autocomplete="off">
+      <button onclick="verify(3)">VERIFY</button>
+    </div>
+  </div>
+
+  <div id="stage4" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <div class="darkroom-frame">
+      <canvas id="darkCanvas" width="340" height="220"></canvas>
+    </div>
+
+    <div class="slider-wrap">
+      <div class="slider-meta">
+        <span>EXPOSURE</span>
+        <span id="luxVal">1.0x</span>
+      </div>
+      <input type="range" id="luxSlider" min="1" max="35" step="0.5" value="1" oninput="updateExposure(this.value)">
+    </div>
+
+    <p>
+      Three nocturnal scales lie submerged in the dark.<br>
+      Adjust the light until each binary fragment surfaces, then unite their values.
+    </p>
+
+    <div class="input-box">
+      <input type="text" id="keyInput4" placeholder="ENTER KEY" autocomplete="off">
+      <button onclick="verify(4)">VERIFY</button>
+    </div>
+    <div id="finalSeal" class="final-seal">SEQUENCE COMPLETE // 4099</div>
+  </div>
+  
+  
   <script>
     const H1 = "c5b4b61ccd11be97f50311429488a819689083b12da2db10897259e3a5bd3ff6";
     const H2 = "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21";
     const H3 = "e4d8a2692bd3fe5374e9bf0881e1e581d75286799c01cb367bd337009646959c";
-    const H4 = "7e3c536846a203e8b95b77600729f2d896c0091c7d1a4c60185f30164a852b09";
+    const H4 = "973a017e05df2909662131b38e9afb2f8b4aa76e461fa50e056b72b3fabf0b63";
 
     async function digestSalted(str) {
       const bytes = new TextEncoder().encode("4099:" + str.trim().toUpperCase());
