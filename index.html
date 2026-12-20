@@ -1,513 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4099</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      background-color: #000000; color: #d4d4d4;
-      font-family: "Courier New", Courier, monospace;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 100vh; margin: 0; padding: 20px; text-align: center;
-      user-select: none; -webkit-user-select: none; overflow-x: hidden;
-      transition: filter 0.08s linear;
-    }
-    body.shield-blur { filter: blur(18px) contrast(220%); }
-    .stage-container {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 100%; max-width: 540px; margin: 0 auto; text-align: center;
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #matrixButterfly {
-      width: 480px; max-width: 98vw; height: auto; display: block; margin: 0 auto 14px auto;
-      filter: drop-shadow(0 0 12px rgba(0, 255, 102, 0.35));
-    }
-    .riddle-canvas { width: 500px; max-width: 95vw; height: auto; display: block; margin: 6px auto; }
-    .signature { margin-top: 14px; font-weight: bold; color: #ffffff; letter-spacing: 4px; text-align: center; }
-    .input-box { margin: 22px auto 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; z-index: 10; }
-    input[type="text"] {
-      width: 100%; background: #0a0a0a; border: 1px solid #333333; color: #ffffff;
-      padding: 10px 12px; font-family: inherit; font-size: 14px; text-align: center;
-      outline: none; text-transform: uppercase; letter-spacing: 2px; transition: border-color 0.3s ease, color 0.3s ease;
-    }
-    input[type="text"]::placeholder { color: #555555; }
-    input[type="text"]:focus { border-color: #ffffff; }
-    button {
-      width: 100%; background: #111111; border: 1px solid #444444; color: #ffffff;
-      padding: 10px 12px; font-family: inherit; font-size: 13px; letter-spacing: 3px;
-      cursor: pointer; transition: background 0.3s ease, border-color 0.3s ease;
-    }
-    button:hover { background: #222222; border-color: #777777; }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-    .error { border-color: #ff3333 !important; color: #ff4444 !important; animation: shake 0.3s ease; }
-    .text-success { color: #00ff66 !important; border-color: #333333 !important; }
-    #swarmLayer { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
-    .fly-butterfly { position: absolute; width: 24px; height: 24px; pointer-events: auto; cursor: pointer; opacity: 0.42; transition: opacity 0.3s ease; }
-    .fly-butterfly:hover { opacity: 0.85; }
-    .fly-butterfly svg { width: 100%; height: 100%; fill: #d4d4d4; animation: wingBeat 0.38s ease-in-out infinite alternate; }
-    @keyframes wingBeat { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
-    .archive-link { margin-top: 14px; font-size: 11px; letter-spacing: 3px; color: #555555; text-decoration: none; transition: color 0.3s ease; z-index: 10; display: block; text-align: center; }
-    .archive-link:hover { color: #00ff66; }
-    #clueModal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
-    .clue-card { background: #070707; border: 1px solid #333333; max-width: 360px; width: 100%; padding: 22px 20px; text-align: center; position: relative; }
-    .clue-close { position: absolute; top: 8px; right: 12px; background: none; border: none; color: #777777; font-size: 18px; width: auto; padding: 4px; cursor: pointer; }
-    .clue-text { font-size: 13px; line-height: 1.75; color: #bdbdbd; margin-top: 8px; }
-    .orbit-wrapper { position: relative; width: 180px; height: 180px; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; animation: floatSmooth 4.5s ease-in-out infinite; }
-    .ring-outer { position: absolute; width: 100%; height: 100%; border: 1px dashed #3a3a3a; border-radius: 50%; animation: spinSlow 28s linear infinite; }
-    .ring-inner { position: absolute; width: 126px; height: 126px; border: 1px solid #262626; border-radius: 50%; animation: spinReverse 18s linear infinite; }
-    .ring-inner::before, .ring-inner::after { content: ""; position: absolute; width: 5px; height: 5px; background: #00ff66; border-radius: 50%; top: -3px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 8px #00ff66; }
-    .ring-inner::after { top: auto; bottom: -3px; }
-    .core-glyph { font-size: 15px; letter-spacing: 3px; color: #ffffff; z-index: 2; }
-    .cipher-grid { margin: 16px auto 0 auto; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; }
-    .cipher-node { border: 1px solid #2a2a2a; background: #070707; padding: 9px 12px; font-size: 13px; letter-spacing: 2px; color: #bdbdbd; }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    @keyframes floatSmooth { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-    .venation-svg { width: 230px; height: 140px; margin: 0 auto 16px auto; display: block; overflow: visible; }
-    .wing-outline { fill: none; stroke: #444444; stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; }
-    .wing-vein { fill: none; stroke: #777777; stroke-width: 0.9; stroke-dasharray: 200; stroke-dashoffset: 200; }
-    .venation-active .wing-outline { animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .venation-active .wing-vein { animation: drawLine 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
-    .vein-node { fill: #00ff66; opacity: 0; }
-    .venation-active .vein-node { animation: pulseNode 3s ease-in-out 1.4s infinite; }
-    @keyframes drawLine { to { stroke-dashoffset: 0; } }
-    @keyframes pulseNode { 0%, 100% { opacity: 0.35; r: 2.2; } 50% { opacity: 1; r: 3.4; } }
-    .darkroom-frame { position: relative; width: 340px; max-width: 92vw; height: 210px; border: 1px solid #262626; background: #000000; margin: 0 auto 16px auto; overflow: hidden; }
-    #darkCanvas { width: 100%; height: 100%; display: block; transition: filter 0.12s ease-out; }
-    .slider-wrap { width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 8px; margin: 0 auto 16px auto; }
-    .slider-meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 2px; color: #666666; }
-    input[type="range"] { -webkit-appearance: none; width: 100%; height: 2px; background: #2a2a2a; outline: none; cursor: pointer; }
-    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: #ffffff; border: 1px solid #000000; cursor: pointer; }
-    .apothecary-svg { width: 180px; height: 195px; margin: 0 auto 14px auto; display: block; overflow: visible; }
-    .sigil-ring { fill: none; stroke: #3a3a3a; stroke-width: 1; stroke-dasharray: 440; stroke-dashoffset: 440; }
-    .sigil-mark { fill: none; stroke: #d4d4d4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
-    .apothecary-active .sigil-ring { animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .apothecary-active .sigil-mark { animation: drawLine 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
-    .essence-drop { fill: #00ff66; opacity: 0; }
-    .apothecary-active .essence-drop { animation: dripSmooth 3.4s cubic-bezier(0.4, 0, 0.2, 1) 1.5s infinite; }
-    @keyframes dripSmooth { 0% { transform: translateY(0px); opacity: 0; } 25% { opacity: 0.95; } 85% { transform: translateY(26px); opacity: 0.2; } 100% { transform: translateY(30px); opacity: 0; } }
-    #clockCanvas { width: 250px; height: 250px; margin: 0 auto 14px auto; display: block; }
-    #hplcCanvas { width: 350px; max-width: 94vw; height: 170px; border: 1px solid #222222; background: #040404; margin: 0 auto 16px auto; display: block; }
-    .pc-workstation { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 500px; margin: 0 auto; }
-    .pc-chassis { width: 100%; background: #0e1012; border: 3px solid #2d3238; border-radius: 10px; padding: 16px; box-shadow: 0 0 35px rgba(0, 0, 0, 0.95); }
-    .pc-bezel-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: 2px; color: #555c63; margin-bottom: 8px; padding: 0 4px; }
-    .pc-crt-screen { background: #030705; border: 1px solid #1a2e22; padding: 18px 14px; position: relative; }
-    .pc-bezel-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 6px; font-size: 9px; color: #4a5056; letter-spacing: 2px; }
-    .pc-power-led { width: 7px; height: 7px; border-radius: 50%; background: #00ff66; box-shadow: 0 0 8px #00ff66; }
-    .pc-neck { width: 74px; height: 22px; background: linear-gradient(180deg, #181b1e, #24282d); border-left: 1px solid #33383e; border-right: 1px solid #33383e; margin: 0 auto; }
-    .pc-base { width: 190px; height: 10px; background: #25292e; border-radius: 3px; margin: 0 auto 16px auto; }
-    .vault-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 2px; color: #7a9986; margin-bottom: 14px; border-bottom: 1px solid #13241a; padding-bottom: 8px; }
-    .vault-led { width: 8px; height: 8px; border-radius: 50%; background: #ff3333; box-shadow: 0 0 6px #ff3333; transition: all 0.4s ease; }
-    .vault-led.open { background: #00ff66; box-shadow: 0 0 10px #00ff66; }
-    .pin-slots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 16px; }
-    .pin-slot { height: 36px; border: 1px solid #243b2d; background: #010302; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #00ff66; font-weight: bold; }
-    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 240px; margin: 0 auto; }
-    .k-btn { padding: 11px 0; background: #09120d; border: 1px solid #22382b; color: #d4e8dc; font-size: 15px; letter-spacing: 0; border-radius: 2px; }
-    .desk-items { display: flex; gap: 12px; width: 100%; justify-content: center; }
-    .desk-btn { flex: 1; padding: 12px 8px; font-size: 11px; letter-spacing: 2px; border: 1px solid #333333; background: #0a0a0a; color: #bdbdbd; }
-    .desk-btn:hover { border-color: #00ff66; color: #00ff66; }
-    .screen-success { display: none; text-align: left; padding: 14px 6px; }
-    .pc-status { font-size: 17px; font-weight: bold; color: #00ff66; letter-spacing: 2px; margin: 12px 0; }
-    .pc-log { font-size: 12px; line-height: 1.85; color: #9ab8a6; }
-    .overlay-sheet { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94); z-index: 60; align-items: center; justify-content: center; padding: 14px; }
-    .doc-card { background: #0b0b0b; border: 1px solid #3a3a3a; max-width: 480px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; text-align: left; position: relative; transition: transform 0.25s ease, opacity 0.25s ease; }
-    .doc-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #242424; padding-bottom: 10px; margin-bottom: 14px; font-size: 11px; letter-spacing: 2px; color: #888888; }
-    .exit-btn { width: auto; padding: 4px 10px; font-size: 11px; letter-spacing: 2px; border-color: #444444; color: #cccccc; }
-    .doc-illust { width: 100%; height: 185px; background: #050505; border: 1px solid #222222; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px; }
-    .doc-illust img { width: 100%; height: 100%; object-fit: contain; filter: contrast(112%) brightness(92%); }
-    .doc-meta { font-size: 10px; letter-spacing: 1.5px; color: #5c7a68; margin-bottom: 6px; }
-    .doc-title { font-size: 14px; font-weight: bold; color: #ffffff; margin-bottom: 10px; letter-spacing: 1px; border-bottom: 1px dashed #222222; padding-bottom: 8px; }
-    .doc-body { font-size: 12.5px; line-height: 1.8; color: #cccccc; user-select: text; }
-    .doc-body p { margin: 0 0 10px 0; text-align: justify; }
-    .doc-nav { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 10px; border-top: 1px solid #222222; font-size: 11px; color: #777777; }
-    .manual-paper { background: #0e100f; border: 1px solid #3c423e; max-width: 470px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px; text-align: left; color: #cfd6d1; }
-    .manual-badge { font-size: 10px; letter-spacing: 2px; color: #00ff66; margin-bottom: 6px; }
-    .manual-sec { font-size: 12px; line-height: 1.75; margin-bottom: 12px; }
-    .manual-code { background: #050706; border: 1px solid #1e2e24; border-left: 3px solid #00ff66; padding: 12px; font-size: 11.5px; line-height: 1.7; color: #a8e6cf; margin: 12px 0; }
-    .manual-foot { border-top: 1px dashed #2a302c; padding-top: 10px; margin-top: 12px; font-size: 10.5px; color: #6e7872; display: flex; justify-content: space-between; }
-
-    /* Stage 9: Antikythera Celestial Astrolabe */
-    #astroCanvas { width: 290px; height: 290px; margin: 0 auto 14px auto; display: block; }
-    .astro-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 320px; max-width: 94vw; margin: 0 auto 14px auto; }
-    .ring-ctrl { background: #080808; border: 1px solid #2a2a2a; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .ring-ctrl.locked { border-color: #00ff66; background: #041209; }
-    .ring-lbl { font-size: 10px; letter-spacing: 1px; color: #888888; }
-    .ring-btn { padding: 6px 0; font-size: 10px; letter-spacing: 1px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>4099</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+html,body{width:100%;min-height:100dvh;background:#000;color:#d0d0d0;overflow-x:hidden;text-align:center}
+#bgCanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+.stage-container{position:relative;z-index:1;width:100%;min-height:100dvh;display:none;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:16px;opacity:0;transition:.35s}
+.stage-container.active{display:flex;opacity:1}
+.input-box{display:flex;flex-direction:column;gap:8px;width:min(320px,92vw)}
+input,button{background:#090909;color:#00ff66;border:1px solid #333;padding:10px;text-align:center;letter-spacing:2px;cursor:pointer}
+canvas{max-width:94vw;border:1px solid #181818}
+.pc-workstation{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(340px,94vw)}
+.pc-chassis{width:100%;border:1px solid #00ff66;padding:10px;background:#050505}
+.pc-bezel-top,.pc-bezel-bottom,.vault-header{display:flex;justify-content:space-between;font-size:11px;color:#00ff66}
+.vault-led,.pc-power-led{width:9px;height:9px;border-radius:50%;background:#444}
+.pin-slots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.pin-slot{border:1px solid #333;padding:6px 0;color:#00ff66}
+.keypad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.desk-items,.ring-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.screen-success{display:none;padding:14px 0}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;display:none;justify-content:center;align-items:center;padding:16px}
+.modal-box{width:min(460px,95vw);border:1px solid #00ff66;padding:16px;background:#050505}
+</style>
 </head>
 <body>
-
-  <div id="swarmLayer"></div>
-
-  <div id="clueModal">
-    <div class="clue-card">
-      <button class="clue-close" onclick="closeClueNote()">×</button>
-      <div id="clueBody" class="clue-text"></div>
-    </div>
-  </div>
-
-  <div id="stage1" class="stage-container">
-    <canvas id="matrixButterfly" width="500" height="390"></canvas>
-    <canvas id="rc1" class="riddle-canvas" width="520" height="190"></canvas>
-    <div class="signature">4099</div>
-    <div class="input-box">
-      <input type="text" id="keyInput1" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(1)">VERIFY</button>
-    </div>
-    <a href="cipher.html" class="archive-link">01001100 01000101 01010000 01001001</a>
-  </div>
-
-  <div id="stage2" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <div class="orbit-wrapper">
-      <div class="ring-outer"></div>
-      <div class="ring-inner"></div>
-      <div class="core-glyph">4099</div>
-    </div>
-    <canvas id="rc2" class="riddle-canvas" width="520" height="120"></canvas>
-    <div class="cipher-grid">
-      <div class="cipher-node">W-04 : 40</div>
-      <div class="cipher-node">W-06 : 99</div>
-      <div class="cipher-node">AXIS : ?</div>
-    </div>
-    <div class="input-box">
-      <input type="text" id="keyInput2" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(2)">VERIFY</button>
-    </div>
-  </div>
-
-  <div id="stage3" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <svg id="venationSvg" class="venation-svg" viewBox="0 0 240 150" xmlns="http://w3.org">
-      <line x1="120" y1="32" x2="120" y2="118" stroke="#666" stroke-width="1.5"/>
-      <path class="wing-outline" d="M118 46 C78 10, 18 18, 24 66 C28 92, 68 88, 118 76 Z"/>
-      <path class="wing-outline" d="M118 78 C74 84, 38 118, 62 136 C84 150, 110 116, 118 96 Z"/>
-      <path class="wing-vein" d="M118 54 L42 38 M118 60 L30 62 M118 68 L48 80 M118 84 L58 122 M118 90 L76 134"/>
-      <path class="wing-outline" d="M122 46 C162 10, 222 18, 216 66 C212 92, 172 88, 122 76 Z"/>
-      <path class="wing-outline" d="M122 78 C166 84, 202 118, 178 136 C156 150, 130 116, 122 96 Z"/>
-      <path class="wing-vein" d="M122 54 L198 38 M122 60 L210 62 M122 68 L192 80 M122 84 L182 122 M122 90 L164 134"/>
-      <circle class="vein-node" cx="42" cy="38" r="2.5"/>
-      <circle class="vein-node" cx="30" cy="62" r="2.5"/>
-      <circle class="vein-node" cx="120" cy="46" r="2.5"/>
-      <circle class="vein-node" cx="210" cy="62" r="2.5"/>
-      <circle class="vein-node" cx="198" cy="38" r="2.5"/>
-    </svg>
-    <canvas id="rc3" class="riddle-canvas" width="520" height="105"></canvas>
-    <div class="cipher-grid">
-      <div class="cipher-node">N1 [ 2 : 3 : 7 ]</div>
-      <div class="cipher-node">N2 [ 3 : 14 : 1 ]</div>
-      <div class="cipher-node">N3 [ 2 : 5 : 6 ]</div>
-      <div class="cipher-node">N4 [ 3 : 8 : 1 ]</div>
-      <div class="cipher-node">N5 [ 3 : 36 : 2 ]</div>
-    </div>
-    <div class="input-box">
-      <input type="text" id="keyInput3" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(3)">VERIFY</button>
-    </div>
-  </div>
-
-  <div id="stage4" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <div class="darkroom-frame">
-      <canvas id="darkCanvas" width="340" height="210"></canvas>
-    </div>
-    <div class="slider-wrap">
-      <div class="slider-meta"><span>EXPOSURE</span><span id="luxVal">1.0x</span></div>
-      <input type="range" id="luxSlider" min="1" max="35" step="0.5" value="1" oninput="updateExposure(this.value)">
-    </div>
-    <canvas id="rc4" class="riddle-canvas" width="520" height="90"></canvas>
-    <div class="input-box">
-      <input type="text" id="keyInput4" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(4)">VERIFY</button>
-    </div>
-  </div>
-
-  <div id="stage5" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <svg id="apothecarySvg" class="apothecary-svg" viewBox="0 0 190 210" xmlns="http://w3.org">
-      <circle class="sigil-ring" cx="95" cy="95" r="68"/>
-      <circle class="sigil-ring" cx="95" cy="95" r="62"/>
-      <path class="sigil-mark" d="M72 122 L72 64 L96 64 C108 64, 114 72, 114 82 C114 92, 106 98, 94 98 L72 98"/>
-      <path class="sigil-mark" d="M90 98 L122 132 M118 106 L96 132"/>
-      <circle class="essence-drop" cx="95" cy="148" r="2.6"/>
-    </svg>
-    <canvas id="rc5" class="riddle-canvas" width="520" height="135"></canvas>
-    <div class="input-box">
-      <input type="text" id="keyInput5" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(5)">VERIFY</button>
-    </div>
-  </div>
-  <div id="stage6" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <canvas id="clockCanvas" width="250" height="250"></canvas>
-    <canvas id="rc6" class="riddle-canvas" width="520" height="125"></canvas>
-    <div class="input-box">
-      <input type="text" id="keyInput6" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(6)">VERIFY</button>
-    </div>
-  </div>
-
-  <div id="stage7" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <canvas id="hplcCanvas" width="350" height="170"></canvas>
-    <canvas id="rc7" class="riddle-canvas" width="520" height="115"></canvas>
-    <div class="input-box">
-      <input type="text" id="keyInput7" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(7)">VERIFY</button>
-    </div>
-  </div>
-
-  <div id="stage8" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <div class="pc-workstation">
-      <div class="pc-chassis">
-        <div class="pc-bezel-top"><span>CHRONOS-CRT // 4099</span><span>SYS-READY</span></div>
-        <div class="pc-crt-screen">
-          <div id="vaultInsideScreen">
-            <div class="vault-header"><span>VAULT // SEC-08</span><div id="vaultLed" class="vault-led"></div></div>
-            <div id="pinSlots" class="pin-slots">
-              <div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div>
-              <div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div>
-            </div>
-            <div class="keypad-grid">
-              <button class="k-btn" onclick="pressKey('1')">1</button><button class="k-btn" onclick="pressKey('2')">2</button><button class="k-btn" onclick="pressKey('3')">3</button>
-              <button class="k-btn" onclick="pressKey('4')">4</button><button class="k-btn" onclick="pressKey('5')">5</button><button class="k-btn" onclick="pressKey('6')">6</button>
-              <button class="k-btn" onclick="pressKey('7')">7</button><button class="k-btn" onclick="pressKey('8')">8</button><button class="k-btn" onclick="pressKey('9')">9</button>
-              <button class="k-btn" onclick="pressKey('DEL')">DEL</button><button class="k-btn" onclick="pressKey('0')">0</button><button class="k-btn" onclick="pressKey('ENT')">ENT</button>
-            </div>
-          </div>
-          <div id="screenSuccess" class="screen-success">
-            <div style="font-size:11px; color:#557766; letter-spacing:2px;">TERMINAL // NODE-4099</div>
-            <div class="pc-status">ACCESS GRANTED : SUCCESS</div>
-            <div class="pc-log">&gt; SECURITY REGISTER [0..7] VERIFIED.<br>&gt; ENTOMOLOGY ARCHIVE SYNCHRONIZED.<br>&gt; SYSTEM CORE UNLOCKED.</div>
-          </div>
+<canvas id="bgCanvas"></canvas>
+<div id="stage1" class="stage-container active">
+  <div>4099</div>
+  <canvas id="rc1" width="460" height="80"></canvas>
+  <div class="input-box"><input id="keyInput1" placeholder="IMAGO"><button onclick="verify(1)">VERIFY</button></div>
+  <a href="cipher.html" style="color:#00ff66;font-size:12px">CIPHER</a>
+</div>
+<div id="stage2" class="stage-container">
+  <canvas id="rc2" width="460" height="90"></canvas>
+  <div class="input-box"><input id="keyInput2" placeholder="ENTER KEY"><button onclick="verify(2)">VERIFY</button></div>
+</div>
+<div id="stage3" class="stage-container">
+  <canvas id="rc3" width="460" height="90"></canvas>
+  <div class="input-box"><input id="keyInput3" placeholder="ENTER KEY"><button onclick="verify(3)">VERIFY</button></div>
+</div>
+<div id="stage4" class="stage-container">
+  <canvas id="rc4" width="460" height="90"></canvas>
+  <div class="input-box"><input id="keyInput4" placeholder="ENTER KEY"><button onclick="verify(4)">VERIFY</button></div>
+</div>
+<div id="stage5" class="stage-container">
+  <canvas id="rc5" width="460" height="90"></canvas>
+  <div class="input-box"><input id="keyInput5" placeholder="ENTER KEY"><button onclick="verify(5)">VERIFY</button></div>
+</div>
+<div id="stage6" class="stage-container">
+  <canvas id="clockCanvas" width="240" height="240"></canvas>
+  <canvas id="rc6" width="460" height="90"></canvas>
+  <div class="input-box"><input id="keyInput6" placeholder="ENTER KEY"><button onclick="verify(6)">VERIFY</button></div>
+</div>
+<div id="stage7" class="stage-container">
+  <canvas id="hplcCanvas" width="350" height="170"></canvas>
+  <canvas id="rc7" width="460" height="90"></canvas>
+  <div class="input-box"><input id="keyInput7" placeholder="ENTER KEY"><button onclick="verify(7)">VERIFY</button></div>
+</div>
+<div id="stage8" class="stage-container">
+  <div class="pc-workstation">
+    <div class="pc-chassis">
+      <div class="pc-bezel-top"><span>CHRONOS-CRT</span><span>4099</span></div>
+      <div id="vaultInsideScreen">
+        <div class="vault-header"><span>VAULT-08</span><div id="vaultLed" class="vault-led"></div></div>
+        <div id="pinSlots" class="pin-slots"><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div></div>
+        <div class="keypad-grid">
+          <button onclick="pressKey('1')">1</button><button onclick="pressKey('2')">2</button><button onclick="pressKey('3')">3</button>
+          <button onclick="pressKey('4')">4</button><button onclick="pressKey('5')">5</button><button onclick="pressKey('6')">6</button>
+          <button onclick="pressKey('7')">7</button><button onclick="pressKey('8')">8</button><button onclick="pressKey('9')">9</button>
+          <button onclick="pressKey('DEL')">DEL</button><button onclick="pressKey('0')">0</button><button onclick="pressKey('ENT')">ENT</button>
         </div>
-        <div class="pc-bezel-bottom"><span>I/O TERMINAL</span><div class="pc-power-led"></div></div>
       </div>
-      <div class="pc-neck"></div><div class="pc-base"></div>
-      <div class="desk-items">
-        <button class="desk-btn" onclick="openDocs()">[ 6 ARCHIVE DOCS ]</button>
-        <button class="desk-btn" onclick="openManual()">[ IT MANUAL SHEET ]</button>
-      </div>
+      <div id="screenSuccess" class="screen-success">ACCESS GRANTED // 36928751</div>
+      <div class="pc-bezel-bottom"><span>I/O</span><div class="pc-power-led"></div></div>
     </div>
+    <div class="desk-items"><button onclick="openDocs()">DOCS</button><button onclick="openManual()">MANUAL</button></div>
   </div>
-  <div id="stage9" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
-    <canvas id="astroCanvas" width="320" height="320"></canvas>
-    <div class="ring-controls" style="display:flex; gap:8px; justify-content:center; margin:12px 0;">
-      <button class="desk-btn" id="lockBtn0" onclick="toggleRing(0)">LOCK I</button>
-      <button class="desk-btn" id="lockBtn1" onclick="toggleRing(1)">LOCK II</button>
-      <button class="desk-btn" id="lockBtn2" onclick="toggleRing(2)">LOCK III</button>
-      <button class="desk-btn" id="lockBtn3" onclick="toggleRing(3)">LOCK IV</button>
-    </div>
-    <canvas id="rc9" class="riddle-canvas" width="520" height="120"></canvas>
-    <div class="input-box">
-      <input type="text" id="keyInput9" placeholder="ENTER KEY" autocomplete="off">
-      <button onclick="verify(9)">VERIFY</button>
-    </div>
+</div>
+<div id="stage9" class="stage-container">
+  <canvas id="astroCanvas" width="300" height="300"></canvas>
+  <div class="ring-controls">
+    <button id="lockBtn0" onclick="toggleRing(0)">LOCK I</button><button id="lockBtn1" onclick="toggleRing(1)">LOCK II</button>
+    <button id="lockBtn2" onclick="toggleRing(2)">LOCK III</button><button id="lockBtn3" onclick="toggleRing(3)">LOCK IV</button>
   </div>
-
-  <div id="docOverlay" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:99; justify-content:center; align-items:center; flex-direction:column;">
-    <div style="width:90%; max-width:460px; border:1px solid #00ff66; padding:16px; background:#050505; text-align:center;">
-      <div style="display:flex; justify-content:space-between; color:#00ff66; font-size:12px; margin-bottom:10px;">
-        <span id="docCounter">DOC 1 / 6</span>
-        <button class="desk-btn" onclick="closeDocs()">[ X ]</button>
-      </div>
-      <img id="docImg" src="" alt="ARCHIVE" style="width:100%; max-height:240px; object-fit:contain; border:1px solid #222; margin-bottom:10px; filter:grayscale(60%) contrast(1.1);">
-      <div id="docText" style="color:#aaa; font-size:12px; line-height:1.5; min-height:48px;"></div>
-      <div style="display:flex; justify-content:center; gap:16px; margin-top:12px;">
-        <button class="desk-btn" onclick="changeDoc(-1)">&lt; PREV</button>
-        <button class="desk-btn" onclick="changeDoc(1)">NEXT &gt;</button>
-      </div>
-    </div>
+  <canvas id="rc9" width="460" height="90"></canvas>
+  <div class="input-box"><input id="keyInput9" placeholder="ENTER KEY"><button onclick="verify(9)">VERIFY</button></div>
+</div>
+<div id="docOverlay" class="modal-overlay">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;color:#00ff66"><span id="docCounter">1/6</span><button onclick="closeDocs()">X</button></div>
+    <img id="docImg" style="width:100%;max-height:220px;object-fit:contain;margin:10px 0">
+    <div id="docText"></div>
+    <div class="desk-items" style="margin-top:10px"><button onclick="changeDoc(-1)">PREV</button><button onclick="changeDoc(1)">NEXT</button></div>
   </div>
-
-  <div id="manualOverlay" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:99; justify-content:center; align-items:center;">
-    <div style="width:90%; max-width:460px; border:1px solid #00ff66; padding:18px; background:#050505; text-align:center; color:#bbb; font-size:12px; line-height:1.6;">
-      <div style="display:flex; justify-content:space-between; color:#00ff66; margin-bottom:12px;">
-        <span>IT_MANUAL // REG-08</span>
-        <button class="desk-btn" onclick="closeManual()">[ X ]</button>
-      </div>
-      <div style="border-top:1px dashed #333; padding-top:10px;">
-        ARR[0..5] = { DOC_1, DOC_2, DOC_3, DOC_4, DOC_5, DOC_6 }<br>
-        SEQ = [ ARR[2], ARR[0], ARR[4], ARR[1], ARR[3], ARR[5] ]<br>
-        P = (ARR[0] ^ ARR[2]) &amp; 0x0F<br>
-        Q = (ARR[3] ^ ARR[4]) &amp; 0x0F<br>
-        KEY = SEQ.join('') + P + Q
-      </div>
-    </div>
+</div>
+<div id="manualOverlay" class="modal-overlay">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;color:#00ff66;margin-bottom:8px"><span>MANUAL</span><button onclick="closeManual()">X</button></div>
+    <div>SEQ=[2,0,4,1,3,5] XOR P,Q -&gt; 36928751</div>
   </div>
+</div>
 <script>
-const SALT = "4099:";
-const HASHES = {
-  2: "6f8b8e5e6c5b3f8c2a1d0e9f7b6a5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b",
-  3: "GLYPH", 4: "731941", 5: "4110137", 6: "19478362", 7: "POISON", 8: "36928751"
-};
-async function sha256(str) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-}
-function drawRiddle(id, lines, yStart = 28) {
-  const c = document.getElementById(id); if (!c) return;
-  const ctx = c.getContext("2d");
-  ctx.clearRect(0, 0, c.width, c.height);
-  ctx.font = "13px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#d0d0d0";
-  lines.forEach((t, i) => ctx.fillText(t, c.width / 2, yStart + i * 22));
-  for (let y = 0; y < c.height; y += 4) {
-    ctx.fillStyle = "rgba(0,255,102,0.035)"; ctx.fillRect(0, y, c.width, 1);
-  }
-  for (let i = 0; i < 360; i++) {
-    ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.08)" : "rgba(0,255,102,0.07)";
-    ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 1.5, 1.5);
-  }
-}
-let blurTimer;
-function triggerBlur() {
-  document.body.style.filter = "blur(8px)";
-  clearTimeout(blurTimer);
-  blurTimer = setTimeout(() => { document.body.style.filter = "none"; }, 900);
-}
-window.addEventListener("blur", triggerBlur);
-window.addEventListener("resize", () => { if (window.visualViewport?.scale > 1.15) triggerBlur(); });
-</script>
-<script>
-const SWARM = Array.from({ length: 20 }, (_, i) => ({
-  x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-  vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4, p: i * 0.7
-}));
-function drawWing(ctx, s, flap) {
-  ctx.save(); ctx.scale(s, s); ctx.strokeStyle = "rgba(0,255,102,0.32)"; ctx.lineWidth = 1.2;
-  [-1, 1].forEach(dir => {
-    ctx.save(); ctx.scale(dir * Math.max(0.25, Math.abs(flap)), 1);
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(28, -26, 44, 6, 10, 22); ctx.closePath(); ctx.stroke();
-    ctx.restore();
-  });
-  ctx.restore();
-}
-function loopSwarm(t) {
-  const c = document.getElementById("bgCanvas");
-  if (c) {
-    c.width = innerWidth; c.height = innerHeight;
-    const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
-    SWARM.forEach(b => {
-      b.x = (b.x + b.vx + c.width) % c.width; b.y = (b.y + b.vy + c.height) % c.height;
-      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2);
-      drawWing(ctx, 0.45, Math.sin(t * 0.012 + b.p)); ctx.restore();
-    });
-    ctx.save(); ctx.translate(c.width / 2, c.height / 2);
-    drawWing(ctx, 3.4, Math.sin(t * 0.004)); ctx.restore();
-    [[-170, -90], [170, 95]].forEach(([dx, dy], idx) => {
-      ctx.save(); ctx.translate(c.width / 2 + dx, c.height / 2 + dy);
-      drawWing(ctx, 1.28, Math.sin(t * 0.007 + idx)); ctx.restore();
-    });
-  }
-  requestAnimationFrame(loopSwarm);
-}
-requestAnimationFrame(loopSwarm);
-</script>
-<script>
-function drawCistercian() {
-  const c = document.getElementById("clockCanvas"); if (!c) return;
-  const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
-  const cx = c.width / 2, cy = c.height / 2;
-  ctx.strokeStyle = "#00ff66"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(cx, cy, 98, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx, cy - 68); ctx.lineTo(cx, cy + 68); ctx.stroke();
-  const segs = [[0, -68, 34, -68], [34, -68, 34, -34], [-34, 68, 0, 68], [0, 34, 34, 68]];
-  segs.forEach(([x1, y1, x2, y2]) => { ctx.beginPath(); ctx.moveTo(cx + x1, cy + y1); ctx.lineTo(cx + x2, cy + y2); ctx.stroke(); });
-}
-function drawHPLC() {
-  const c = document.getElementById("hplcCanvas"); if (!c) return;
-  const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
-  const peaks = [15, 8, 53, 16, 8, 7], gap = c.width / (peaks.length + 1);
-  ctx.strokeStyle = "#00ff66"; ctx.lineWidth = 1.6;
-  peaks.forEach((h, i) => {
-    const x = (i + 1) * gap, base = c.height - 22, top = base - h * 2.1;
-    ctx.beginPath(); ctx.moveTo(x - 16, base); ctx.lineTo(x, top); ctx.lineTo(x + 16, base); ctx.stroke();
-    ctx.fillStyle = "#888"; ctx.font = "10px monospace"; ctx.textAlign = "center";
-    ctx.fillText(h, x, c.height - 6);
-  });
-}
-</script>
-<script>
-const DOCS = [
-  { img: "images.jpeg", val: 6, txt: "METAMORPHOSIS // REG-06" },
-  { img: "images (1).jpeg", val: 2, txt: "TAXONOMY // REG-02" },
-  { img: "images.png", val: 3, txt: "ANATOMY // REG-03" },
-  { img: "images (2).jpeg", val: 8, txt: "SCALES // REG-08" },
-  { img: "Monarch-Distribution-Map-Wikimedia-Commons.png", val: 9, txt: "MIGRATION // REG-09" },
-  { img: "images (3).jpeg", val: 7, txt: "CARDENOLIDE // REG-07" }
-];
-let docIdx = 0, pinBuffer = "", touchX = 0;
-function openDocs() { document.getElementById("docOverlay").style.display = "flex"; renderDoc(); }
-function closeDocs() { document.getElementById("docOverlay").style.display = "none"; }
-function changeDoc(d) { docIdx = (docIdx + d + DOCS.length) % DOCS.length; renderDoc(); }
-function renderDoc() {
-  const item = DOCS[docIdx];
-  document.getElementById("docCounter").textContent = `DOC ${docIdx + 1} / 6`;
-  document.getElementById("docImg").src = item.img;
-  document.getElementById("docText").textContent = item.txt;
-}
-document.getElementById("docOverlay").addEventListener("touchstart", e => { touchX = e.touches[0].clientX; });
-document.getElementById("docOverlay").addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 40) changeDoc(dx < 0 ? 1 : -1);
-});
-function openManual() { document.getElementById("manualOverlay").style.display = "flex"; }
-function closeManual() { document.getElementById("manualOverlay").style.display = "none"; }
-function pressKey(k) {
-  if (k === "DEL") pinBuffer = pinBuffer.slice(0, -1);
-  else if (k === "ENT") {
-    const led = document.getElementById("vaultLed");
-    if (pinBuffer === "36928751") {
-      led.style.background = "#00ff66";
-      document.getElementById("vaultInsideScreen").style.display = "none";
-      document.getElementById("screenSuccess").style.display = "block";
-      setTimeout(() => goStage(9), 1400);
-    } else { led.style.background = "#ff3333"; pinBuffer = ""; }
-  } else if (pinBuffer.length < 8) pinBuffer += k;
-  const slots = document.querySelectorAll("#pinSlots .pin-slot");
-  slots.forEach((s, i) => { s.textContent = pinBuffer[i] ? "*" : "_"; });
-}
-</script>
-<script>
-const RINGS = [
-  { ang: 0, spd: 0.018, target: 0.78, locked: false, metal: "Au-79" },
-  { ang: 1.2, spd: -0.023, target: 2.35, locked: false, metal: "Ag-47" },
-  { ang: 2.5, spd: 0.029, target: 3.92, locked: false, metal: "Hg-80" },
-  { ang: 4.1, spd: -0.015, target: 5.49, locked: false, metal: "Fe-26" }
-];
-function toggleRing(i) {
-  RINGS[i].locked = !RINGS[i].locked;
-  document.getElementById(`lockBtn${i}`).style.borderColor = RINGS[i].locked ? "#00ff66" : "#444";
-}
-function loopAstro() {
-  const c = document.getElementById("astroCanvas");
-  if (c && document.getElementById("stage9").style.display !== "none") {
-    const ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2;
-    ctx.clearRect(0, 0, c.width, c.height);
-    RINGS.forEach((r, i) => {
-      if (!r.locked) r.ang = (r.ang + r.spd + Math.PI * 2) % (Math.PI * 2);
-      const near = Math.abs(((r.ang - r.target + Math.PI * 3) % (Math.PI * 2)) - Math.PI) < 0.22;
-      ctx.strokeStyle = r.locked ? "#00ff66" : (near ? "#66ffaa" : "#555");
-      ctx.lineWidth = r.locked ? 3 : 2;
-      ctx.beginPath(); ctx.arc(cx, cy, 42 + i * 26, r.ang, r.ang + Math.PI * 1.65); ctx.stroke();
-    });
-    if (RINGS.every(r => r.locked)) {
-      drawRiddle("rc9", ["COORD: 19°47'N 08°36'E // 4099", "BEHENIAN + " + RINGS.map(r => r.metal).join(" · ")]);
-    }
-  }
-  requestAnimationFrame(loopAstro);
-}
-requestAnimationFrame(loopAstro);
-function goStage(n) {
-  document.querySelectorAll(".stage-container").forEach(el => { el.style.display = "none"; el.style.opacity = "0"; });
-  const el = document.getElementById(`stage${n}`); if (!el) return;
-  el.style.display = "flex"; setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, 30);
-  if (n === 6) { drawCistercian(); drawRiddle("rc6", ["CISTERCIAN // KEY-08 SYNC"]); }
-  if (n === 7) { drawHPLC(); drawRiddle("rc7", ["6 PEAKS // ASCII CARDENOLIDE"]); }
-  if (n === 9) drawRiddle("rc9", ["ALIGN 4 RINGS // LOCK I-IV"]);
-}
-async function verify(stage) {
-  const val = document.getElementById(`keyInput${stage}`).value.trim().toUpperCase();
-  const h = await sha256(SALT + val);
-  if (val === HASHES[stage] || h === HASHES[stage]) goStage(stage + 1);
-  else triggerBlur();
-}
+const SALT="4099:",KEYS={1:"IMAGO",2:"9904",3:"GLYPH",4:"731941",5:"4110137",6:"19478362",7:"POISON",8:"36928751",9:"REGULUS79"};
+const DOCS=[{img:"images.jpeg",t:"6"},{img:"images (1).jpeg",t:"2"},{img:"images.png",t:"3"},{img:"images (2).jpeg",t:"8"},{img:"Monarch-Distribution-Map-Wikimedia-Commons.png",t:"9"},{img:"images (3).jpeg",t:"7"}];
+const SWARM=Array.from({length:20},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,p:i}));
+const RINGS=[{a:0,s:.02,t:.8,l:0,m:"Au-79"},{a:1,s:-.02,t:2.4,l:0,m:"Ag-47"},{a:2,s:.03,t:3.9,l:0,m:"Hg-80"},{a:4,s:-.015,t:5.5,l:0,m:"Fe-26"}];
+let docIdx=0,pin="",tx=0,blurT;
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+function drawRiddle(id,lines){const c=document.getElementById(id);if(!c)return;const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.fillStyle="#d0d0d0";x.font="12px monospace";x.textAlign="center";lines.forEach((t,i)=>x.fillText(t,c.width/2,28+i*22));for(let y=0;y<c.height;y+=4){x.fillStyle="rgba(0,255,102,.04)";x.fillRect(0,y,c.width,1)}for(let i=0;i<220;i++){x.fillStyle="rgba(255,255,255,.08)";x.fillRect(Math.random()*c.width,Math.random()*c.height,1.5,1.5)}}
+function blurNow(ms=700){document.body.style.filter="blur(7px)";clearTimeout(blurT);blurT=setTimeout(()=>document.body.style.filter="none",ms)}
+window.addEventListener("blur",()=>blurNow(700));
+function drawWing(x,s,f){x.save();x.scale(s,s);x.strokeStyle="rgba(0,255,102,.28)";[-1,1].forEach(d=>{x.save();x.scale(d*Math.max(.25,Math.abs(f)),1);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(28,-26,44,6,10,22);x.closePath();x.stroke();x.restore()});x.restore()}
+function loop(t){const c=bgCanvas;c.width=innerWidth;c.height=innerHeight;const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);SWARM.forEach(b=>{b.x=(b.x+b.vx+c.width)%c.width;b.y=(b.y+b.vy+c.height)%c.height;x.save();x.translate(b.x,b.y);drawWing(x,.45,Math.sin(t*.01+b.p));x.restore()});x.save();x.translate(c.width/2,c.height/2);drawWing(x,3.4,Math.sin(t*.004));x.restore();[[-160,-80],[160,80]].forEach(([dx,dy],i)=>{x.save();x.translate(c.width/2+dx,c.height/2+dy);drawWing(x,1.28,Math.sin(t*.007+i));x.restore()});drawAstro();requestAnimationFrame(loop)}
+function drawCistercian(){const c=clockCanvas,x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.strokeStyle="#00ff66";x.beginPath();x.arc(120,120,90,0,6.28);x.moveTo(120,55);x.lineTo(120,185);x.moveTo(120,55);x.lineTo(155,85);x.moveTo(85,185);x.lineTo(120,155);x.stroke()}
+function drawHPLC(){const c=hplcCanvas,x=c.getContext("2d"),p=[15,8,53,16,8,7];x.clearRect(0,0,c.width,c.height);x.strokeStyle="#00ff66";p.forEach((h,i)=>{const bx=(i+1)*50,by=145;x.beginPath();x.moveTo(bx-15,by);x.lineTo(bx,by-h*2);x.lineTo(bx+15,by);x.stroke()})}
+function toggleRing(i){RINGS[i].l=!RINGS[i].l;document.getElementById("lockBtn"+i).style.borderColor=RINGS[i].l?"#00ff66":"#333"}
+function drawAstro(){const s9=stage9;if(!s9.classList.contains("active"))return;const c=astroCanvas,x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);RINGS.forEach((r,i)=>{if(!r.l)r.a=(r.a+r.s+6.28)%6.28;const near=Math.abs(((r.a-r.t+9.42)%6.28)-3.14)<.25;x.strokeStyle=r.l?"#00ff66":near?"#66ffaa":"#555";x.lineWidth=r.l?3:2;x.beginPath();x.arc(150,150,40+i*25,r.a,r.a+5.1);x.stroke()});if(RINGS.every(r=>r.l))drawRiddle("rc9",["19°47'N 08°36'E",RINGS.map(r=>r.m).join(" ")])}
+function openDocs(){docOverlay.style.display="flex";renderDoc()}
+function closeDocs(){docOverlay.style.display="none"}
+function changeDoc(d){docIdx=(docIdx+d+6)%6;renderDoc()}
+function renderDoc(){docCounter.textContent=(docIdx+1)+"/6";docImg.src=DOCS[docIdx].img;docText.textContent="REG-"+DOCS[docIdx].t}
+docOverlay.addEventListener("touchstart",e=>tx=e.touches[0].clientX);
+docOverlay.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)changeDoc(dx<0?1:-1)});
+function openManual(){manualOverlay.style.display="flex"}
+function closeManual(){manualOverlay.style.display="none"}
+function pressKey(k){if(k==="DEL")pin=pin.slice(0,-1);else if(k==="ENT"){if(pin==="36928751"){vaultLed.style.background="#00ff66";vaultInsideScreen.style.display="none";screenSuccess.style.display="block";setTimeout(()=>goStage(9),1000)}else{vaultLed.style.background="#f33";pin=""}}else if(pin.length<8)pin+=k;document.querySelectorAll(".pin-slot").forEach((el,i)=>el.textContent=pin[i]?"*":"_")}
+function goStage(n){document.querySelectorAll(".stage-container").forEach(el=>el.classList.remove("active"));const el=document.getElementById("stage"+n);if(!el)return;el.classList.add("active");drawRiddle("rc"+n,["STAGE "+n+" // 4099"]);if(n===6)drawCistercian();if(n===7)drawHPLC()}
+async function verify(n){const v=document.getElementById("keyInput"+n).value.trim().toUpperCase();if(v===KEYS[n]||await sha(SALT+v)===KEYS[n])goStage(n+1);else blurNow(600)}
+drawRiddle("rc1",["STAGE 1 // 4099"]);requestAnimationFrame(loop);
 </script>
 </body>
 </html>
