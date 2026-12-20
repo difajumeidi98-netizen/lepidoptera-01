@@ -228,8 +228,8 @@
       2: "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21",
       3: "e4d8a2692bd3fe5374e9bf0881e1e581d75286799c01cb367bd337009646959c",
       4: "973a017e05df2909662131b38e9afb2f8b4aa76e461fa50e056b72b3fabf0b63",
-      5: "16b02e7a8c908c5508f3d67f681497517a4d68c74a4982f84a83b1782c693a24",
-      6: "f4843699672816299809096452651f823c95f18e487a1a8e42014c8d12894a8b"
+      5: "d292694f370c3d9c530b1593c984438e1522911033a929e9a2e229a087039a2b",
+      6: "a0267f03a131f133b4104c5617347c07c92a551c74d0f31e7521d7e2b912b51e"
     };
 
     const RIDDLE_LINES = {
@@ -310,7 +310,7 @@
     setInterval(renderAntiOCR, 36);
 
     function checkShield() {
-      const zoomed = window.visualViewport && window.visualViewport.scale > 1.06;
+      const zoomed = (activeRiddle !== "rc4") && window.visualViewport && window.visualViewport.scale > 1.06;
       const hidden = document.hidden || !document.hasFocus();
       document.body.classList.toggle("shield-blur", zoomed || hidden);
     }
@@ -372,7 +372,7 @@
       }
     }
     const matrixLoop = setInterval(renderMatrix, 110); renderMatrix();
-          function initDarkroom() {
+        function initDarkroom() {
       const dc = document.getElementById("darkCanvas");
       const dctx = dc.getContext("2d");
       dctx.fillStyle = "#000000";
@@ -387,7 +387,7 @@
       dctx.fillText("I: 00110111 00110011", 14, 24);
       dctx.fillStyle = "rgb(7, 7, 7)";
       dctx.fillText("II: 00110001 00111001", 104, 134);
-      dctx.fillStyle = "rgb(3, 3, 3)";
+      dctx.fillStyle = "rgb(5, 5, 5)";
       dctx.fillText("III: 00110100 00110001", 176, 202);
     }
 
