@@ -23,9 +23,7 @@
       overflow-x: hidden;
       transition: filter 0.08s linear;
     }
-    body.shield-blur {
-      filter: blur(18px) contrast(220%);
-    }
+    body.shield-blur { filter: blur(18px) contrast(220%); }
     .stage-container {
       display: flex;
       flex-direction: column;
@@ -38,11 +36,9 @@
       width: 440px; max-width: 96vw; height: auto; margin-bottom: 18px;
       filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.3));
     }
-    .riddle-canvas {
-      width: 500px; max-width: 95vw; height: auto; margin: 6px 0;
-    }
+    .riddle-canvas { width: 500px; max-width: 95vw; height: auto; margin: 6px 0; }
     .signature { margin-top: 14px; font-weight: bold; color: #ffffff; letter-spacing: 4px; }
-    .input-box { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; }
+    .input-box { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; }
     input[type="text"] {
       width: 100%; background: #0a0a0a; border: 1px solid #333333; color: #ffffff;
       padding: 10px 12px; font-family: inherit; font-size: 14px; text-align: center;
@@ -84,10 +80,7 @@
     .ring-inner::after { top: auto; bottom: -3px; }
     .core-glyph { font-size: 15px; letter-spacing: 3px; color: #ffffff; z-index: 2; }
     .cipher-grid { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; }
-    .cipher-node {
-      border: 1px solid #2a2a2a; background: #070707; padding: 9px 12px;
-      font-size: 13px; letter-spacing: 2px; color: #bdbdbd;
-    }
+    .cipher-node { border: 1px solid #2a2a2a; background: #070707; padding: 9px 12px; font-size: 13px; letter-spacing: 2px; color: #bdbdbd; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes floatSmooth { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
@@ -108,10 +101,7 @@
     .slider-wrap { width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
     .slider-meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 2px; color: #666666; }
     input[type="range"] { -webkit-appearance: none; width: 100%; height: 2px; background: #2a2a2a; outline: none; cursor: pointer; }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 14px; height: 14px; background: #ffffff;
-      border: 1px solid #000000; cursor: pointer;
-    }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: #ffffff; border: 1px solid #000000; cursor: pointer; }
     .apothecary-svg { width: 180px; height: 195px; margin-bottom: 14px; overflow: visible; }
     .sigil-ring { fill: none; stroke: #3a3a3a; stroke-width: 1; stroke-dasharray: 440; stroke-dashoffset: 440; }
     .sigil-mark { fill: none; stroke: #d4d4d4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
@@ -125,6 +115,7 @@
       85% { transform: translateY(26px); opacity: 0.2; }
       100% { transform: translateY(30px); opacity: 0; }
     }
+    #clockCanvas { width: 250px; height: 250px; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -222,36 +213,42 @@
       <button onclick="verify(5)">VERIFY</button>
     </div>
   </div>
+
+  <div id="stage6" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <canvas id="clockCanvas" width="250" height="250"></canvas>
+    <canvas id="rc6" class="riddle-canvas" width="520" height="125"></canvas>
+    <div class="input-box">
+      <input type="text" id="keyInput6" placeholder="ENTER KEY" autocomplete="off">
+      <button onclick="verify(6)">VERIFY</button>
+    </div>
+  </div>
     <script>
     const HASHES = {
       1: "c5b4b61ccd11be97f50311429488a819689083b12da2db10897259e3a5bd3ff6",
       2: "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21",
       3: "e4d8a2692bd3fe5374e9bf0881e1e581d75286799c01cb367bd337009646959c",
       4: "973a017e05df2909662131b38e9afb2f8b4aa76e461fa50e056b72b3fabf0b63",
-      5: "4d4910878a8b218a91b8609c7224557941628b6910f29b9c8b680b8f093d816f"
+      5: "16b02e7a8c908c5508f3d67f681497517a4d68c74a4982f84a83b1782c693a24",
+      6: "f4843699672816299809096452651f823c95f18e487a1a8e42014c8d12894a8b"
     };
 
     const RIDDLE_LINES = {
       rc1: [
-        "Hello.",
-        "",
+        "Hello.", "",
         "We are looking for highly intelligent individuals.",
         "To find them, we have devised a test.",
         "There is a message hidden in this page. Find it, and it",
         "will lead you on the road to finding us. We look forward",
-        "to meeting the few that will make it all the way through.",
-        "",
+        "to meeting the few that will make it all the way through.", "",
         "Good luck."
       ],
       rc2: [
         "As a butterfly mirrors its left wing upon its right,",
-        "true primes reflect their own symmetry.",
-        "",
+        "true primes reflect their own symmetry.", "",
         "Observe the coordinates and enter the prime reflection."
       ],
       rc3: [
-        "Every vein carries the memory of the origin.",
-        "",
+        "Every vein carries the memory of the origin.", "",
         "Those who remember our first words",
         "can trace the five nodes below."
       ],
@@ -261,28 +258,32 @@
         "then unite their values."
       ],
       rc5: [
-        "Sola dosis facit venenum.",
-        "",
+        "Sola dosis facit venenum.", "",
         "Before the chrysalis dissolves into liquid essence,",
         "reduce [ lb ss . oz ii . dr iv . sc iss ] to grains,",
         "then crown the sum with its sovereign prime."
+      ],
+      rc6: [
+        "Time was measured by silent monks before gears existed.",
+        "Each stave binds tens and units upon a single spine.",
+        "Read the four cardinal glyphs clockwise from Zenith."
       ]
     };
 
     let activeRiddle = "rc1";
-    let scanPhase = 0;
+    let frameTick = 0;
 
     function renderAntiOCR() {
       const c = document.getElementById(activeRiddle);
       if (!c) return;
       const ctx = c.getContext("2d");
+      frameTick++;
       ctx.clearRect(0, 0, c.width, c.height);
 
-      // Lapisan mikro-noise bergerak halus (mengacaukan OCR & screenshot diam)
-      for (let i = 0; i < 160; i++) {
-        const g = 18 + Math.floor(Math.random() * 28);
-        ctx.fillStyle = `rgba(${g},${g},${g},0.45)`;
-        ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 1);
+      for (let i = 0; i < 480; i++) {
+        const g = 25 + Math.floor(Math.random() * 55);
+        ctx.fillStyle = `rgba(${g},${g},${g},0.55)`;
+        ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 2);
       }
 
       const lines = RIDDLE_LINES[activeRiddle];
@@ -292,28 +293,34 @@
 
       lines.forEach((line, idx) => {
         const y = 18 + idx * 20;
-        const jitterX = (Math.random() - 0.5) * 1.4;
-        ctx.fillStyle = "#d4d4d4";
-        ctx.fillText(line, c.width / 2 + jitterX, y);
+        const jx = (Math.random() - 0.5) * 2.2;
+        ctx.fillStyle = "#dcdcdc";
+        ctx.fillText(line, c.width / 2 + jx, y);
       });
 
-      // Scanline halus yang menyapu teks secara temporal
-      scanPhase = (scanPhase + 5) % c.height;
-      ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
-      for (let sy = 0; sy < c.height; sy += 4) {
-        if ((sy + scanPhase) % 8 === 0) {
-          ctx.fillRect(0, sy, c.width, 1.5);
-        }
+      ctx.fillStyle = "#000000";
+      const offset = frameTick % 2;
+      for (let sy = offset; sy < c.height; sy += 3) {
+        ctx.fillRect(0, sy, c.width, 1.6);
+      }
+      for (let sx = (frameTick % 3); sx < c.width; sx += 5) {
+        ctx.fillRect(sx, 0, 1.3, c.height);
       }
     }
-    setInterval(renderAntiOCR, 55);
+    setInterval(renderAntiOCR, 36);
 
-    // Otomatis blur saat kehilangan fokus / screenshot sistem
-    window.addEventListener("blur", () => document.body.classList.add("shield-blur"));
-    window.addEventListener("focus", () => document.body.classList.remove("shield-blur"));
-    document.addEventListener("visibilitychange", () => {
-      document.body.classList.toggle("shield-blur", document.hidden);
-    });
+    function checkShield() {
+      const zoomed = window.visualViewport && window.visualViewport.scale > 1.06;
+      const hidden = document.hidden || !document.hasFocus();
+      document.body.classList.toggle("shield-blur", zoomed || hidden);
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", checkShield);
+      window.visualViewport.addEventListener("scroll", checkShield);
+    }
+    window.addEventListener("blur", checkShield);
+    window.addEventListener("focus", checkShield);
+    document.addEventListener("visibilitychange", checkShield);
 
     async function digestSalted(str) {
       const bytes = new TextEncoder().encode("4099:" + str.trim().toUpperCase());
@@ -365,23 +372,22 @@
       }
     }
     const matrixLoop = setInterval(renderMatrix, 110); renderMatrix();
-
-    function initDarkroom() {
+          function initDarkroom() {
       const dc = document.getElementById("darkCanvas");
       const dctx = dc.getContext("2d");
       dctx.fillStyle = "#000000";
       dctx.fillRect(0, 0, dc.width, dc.height);
-      for (let i = 0; i < 420; i++) {
-        const shade = Math.floor(Math.random() * 5);
+      for (let i = 0; i < 520; i++) {
+        const shade = Math.floor(Math.random() * 4);
         dctx.fillStyle = `rgb(${shade},${shade},${shade})`;
         dctx.fillRect(Math.random() * dc.width, Math.random() * dc.height, 2, 2);
       }
       dctx.font = "bold 10px Courier New, monospace";
-      dctx.fillStyle = "rgb(11, 11, 11)";
+      dctx.fillStyle = "rgb(10, 10, 10)";
       dctx.fillText("I: 00110111 00110011", 14, 24);
-      dctx.fillStyle = "rgb(8, 8, 8)";
+      dctx.fillStyle = "rgb(7, 7, 7)";
       dctx.fillText("II: 00110001 00111001", 104, 134);
-      dctx.fillStyle = "rgb(6, 6, 6)";
+      dctx.fillStyle = "rgb(3, 3, 3)";
       dctx.fillText("III: 00110100 00110001", 176, 202);
     }
 
@@ -391,27 +397,95 @@
       dc.style.filter = `brightness(${val}) contrast(${100 + (val * 12)}%)`;
     }
 
+    function drawCistercian(cctx, x, y, val) {
+      const u = val % 10;
+      const t = Math.floor(val / 10);
+      const h = 11;
+      cctx.strokeStyle = "#d4d4d4";
+      cctx.lineWidth = 1.5;
+      cctx.beginPath();
+      cctx.moveTo(x, y - h);
+      cctx.lineTo(x, y + h);
+
+      function strokeDigit(d, dir) {
+        const w = 9 * dir;
+        if (d === 1) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); }
+        if (d === 2) { cctx.moveTo(x, y - 3); cctx.lineTo(x + w, y - 3); }
+        if (d === 3) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - 3); }
+        if (d === 4) { cctx.moveTo(x, y - 3); cctx.lineTo(x + w, y - h); }
+        if (d === 5) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); cctx.lineTo(x, y - 3); }
+        if (d === 6) { cctx.moveTo(x + w, y - h); cctx.lineTo(x + w, y - 3); }
+        if (d === 7) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); cctx.lineTo(x + w, y - 3); }
+        if (d === 8) { cctx.moveTo(x + w, y - h); cctx.lineTo(x + w, y - 3); cctx.lineTo(x, y - 3); }
+        if (d === 9) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); cctx.lineTo(x + w, y - 3); cctx.lineTo(x, y - 3); }
+      }
+      strokeDigit(u, 1);
+      strokeDigit(t, -1);
+      cctx.stroke();
+    }
+
+    let clockAngle = 0;
+    let clockTimer = null;
+    function renderCistercianClock() {
+      const cc = document.getElementById("clockCanvas");
+      if (!cc) return;
+      const cctx = cc.getContext("2d");
+      cctx.clearRect(0, 0, 250, 250);
+
+      cctx.strokeStyle = "#333333";
+      cctx.lineWidth = 1.2;
+      cctx.beginPath(); cctx.arc(125, 125, 108, 0, Math.PI * 2); cctx.stroke();
+      cctx.beginPath(); cctx.arc(125, 125, 62, 0, Math.PI * 2); cctx.stroke();
+
+      drawCistercian(cctx, 125, 38, 19);
+      drawCistercian(cctx, 210, 125, 47);
+      drawCistercian(cctx, 125, 212, 83);
+      drawCistercian(cctx, 40, 125, 62);
+
+      clockAngle += 0.012;
+      cctx.strokeStyle = "#00ff66";
+      cctx.lineWidth = 1.4;
+      cctx.beginPath();
+      cctx.moveTo(125, 125);
+      cctx.lineTo(125 + Math.cos(clockAngle) * 54, 125 + Math.sin(clockAngle) * 54);
+      cctx.stroke();
+
+      cctx.fillStyle = "#ffffff";
+      cctx.beginPath(); cctx.arc(125, 125, 2.5, 0, Math.PI * 2); cctx.fill();
+    }
+
     function nextStage(currId, nextId, hashName, riddleId, cb) {
-      const c = document.getElementById(currId), n = document.getElementById(nextId);
-      c.style.opacity = "0"; c.style.transform = "translateY(-12px)";
+      const c = document.getElementById(currId);
+      const n = document.getElementById(nextId);
+      c.style.opacity = "0";
+      c.style.transform = "translateY(-12px)";
       setTimeout(() => {
-        c.style.display = "none"; n.style.display = "flex";
+        c.style.display = "none";
+        n.style.display = "flex";
         activeRiddle = riddleId;
         history.replaceState({ stage: nextId }, "", hashName);
         if (cb) cb();
-        setTimeout(() => { n.style.opacity = "1"; n.style.transform = "translateY(0)"; }, 50);
+        setTimeout(() => {
+          n.style.opacity = "1";
+          n.style.transform = "translateY(0)";
+        }, 50);
       }, 700);
     }
 
     async function verify(stage) {
       const input = document.getElementById("keyInput" + stage);
       const userHash = await digestSalted(input.value);
-      input.classList.remove("error", "text-success"); void input.offsetWidth;
+      input.classList.remove("error", "text-success");
+      void input.offsetWidth;
 
       if (userHash === HASHES[stage]) {
-        input.classList.add("text-success"); input.readOnly = true;
+        input.classList.add("text-success");
+        input.readOnly = true;
         if (stage === 1) {
-          setTimeout(() => { clearInterval(matrixLoop); nextStage("stage1", "stage2", "#sector-ii", "rc2"); }, 950);
+          setTimeout(() => {
+            clearInterval(matrixLoop);
+            nextStage("stage1", "stage2", "#sector-ii", "rc2");
+          }, 950);
         } else if (stage === 2) {
           setTimeout(() => {
             nextStage("stage2", "stage3", "#sector-iii", "rc3", () => {
@@ -428,15 +502,24 @@
               document.getElementById("apothecarySvg").classList.add("apothecary-active");
             });
           }, 950);
+        } else if (stage === 5) {
+          setTimeout(() => {
+            nextStage("stage5", "stage6", "#sector-vi", "rc6", () => {
+              if (!clockTimer) clockTimer = setInterval(renderCistercianClock, 50);
+            });
+          }, 950);
         }
       } else {
         input.classList.add("error");
       }
     }
 
-    [1, 2, 3, 4, 5].forEach(n => {
-      document.getElementById("keyInput" + n).addEventListener("keypress", e => { if (e.key === "Enter") verify(n); });
-    });
+    for (let n = 1; n <= 6; n++) {
+      const el = document.getElementById("keyInput" + n);
+      if (el) {
+        el.addEventListener("keypress", e => { if (e.key === "Enter") verify(n); });
+      }
+    }
   </script>
 </body>
 </html>
