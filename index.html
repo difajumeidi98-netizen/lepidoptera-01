@@ -60,8 +60,6 @@
     }
     .error { border-color: #ff3333 !important; color: #ff4444 !important; animation: shake 0.3s ease; }
     .text-success { color: #00ff66 !important; border-color: #333333 !important; }
-
-    /* Stage II Orbit */
     .orbit-wrapper {
       position: relative; width: 190px; height: 190px; margin-bottom: 26px;
       display: flex; align-items: center; justify-content: center;
@@ -90,8 +88,6 @@
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes floatSmooth { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-
-    /* Stage III Venation */
     .venation-svg { width: 240px; height: 150px; margin-bottom: 20px; overflow: visible; }
     .wing-outline { fill: none; stroke: #444444; stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; }
     .wing-vein { fill: none; stroke: #777777; stroke-width: 0.9; stroke-dasharray: 200; stroke-dashoffset: 200; }
@@ -101,68 +97,33 @@
     .venation-active .vein-node { animation: pulseNode 3s ease-in-out 1.4s infinite; }
     @keyframes drawLine { to { stroke-dashoffset: 0; } }
     @keyframes pulseNode { 0%, 100% { opacity: 0.35; r: 2.2; } 50% { opacity: 1; r: 3.4; } }
-
-    /* Stage IV Darkroom Reveal */
     .darkroom-frame {
-      position: relative;
-      width: 340px;
-      max-width: 92vw;
-      height: 220px;
-      border: 1px solid #262626;
-      background: #000000;
-      margin-bottom: 18px;
-      overflow: hidden;
+      position: relative; width: 340px; max-width: 92vw; height: 220px;
+      border: 1px solid #262626; background: #000000; margin-bottom: 18px; overflow: hidden;
     }
-    #darkCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      transition: filter 0.12s ease-out;
-    }
-    .slider-wrap {
-      width: 340px;
-      max-width: 92vw;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-    .slider-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: #666666;
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 2px;
-      background: #2a2a2a;
-      outline: none;
-      cursor: pointer;
-    }
+    #darkCanvas { width: 100%; height: 100%; display: block; transition: filter 0.12s ease-out; }
+    .slider-wrap { width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+    .slider-meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 2px; color: #666666; }
+    input[type="range"] { -webkit-appearance: none; width: 100%; height: 2px; background: #2a2a2a; outline: none; cursor: pointer; }
     input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
-      background: #ffffff;
-      border: 1px solid #000000;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      -webkit-appearance: none; width: 14px; height: 14px; background: #ffffff;
+      border: 1px solid #000000; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
     }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-      background: #00ff66;
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); background: #00ff66; }
+    .apothecary-svg { width: 190px; height: 210px; margin-bottom: 18px; overflow: visible; }
+    .sigil-ring { fill: none; stroke: #3a3a3a; stroke-width: 1; stroke-dasharray: 440; stroke-dashoffset: 440; }
+    .sigil-mark { fill: none; stroke: #d4d4d4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
+    .apothecary-active .sigil-ring { animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .apothecary-active .sigil-mark { animation: drawLine 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+    .essence-drop { fill: #00ff66; opacity: 0; }
+    .apothecary-active .essence-drop { animation: dripSmooth 3.4s cubic-bezier(0.4, 0, 0.2, 1) 1.5s infinite; }
+    @keyframes dripSmooth {
+      0% { transform: translateY(0px); opacity: 0; }
+      25% { opacity: 0.95; }
+      85% { transform: translateY(26px); opacity: 0.2; }
+      100% { transform: translateY(30px); opacity: 0; }
     }
-    .final-seal {
-      margin-top: 18px;
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: #00ff66;
-      opacity: 0;
-      transition: opacity 1s ease;
-    }
+    .final-seal { margin-top: 18px; font-size: 12px; letter-spacing: 3px; color: #00ff66; opacity: 0; transition: opacity 1s ease; }
   </style>
 </head>
 <body>
@@ -239,12 +200,10 @@
       <button onclick="verify(3)">VERIFY</button>
     </div>
   </div>
-
-  <div id="stage4" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <div id="stage4" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
     <div class="darkroom-frame">
       <canvas id="darkCanvas" width="340" height="220"></canvas>
     </div>
-
     <div class="slider-wrap">
       <div class="slider-meta">
         <span>EXPOSURE</span>
@@ -252,25 +211,38 @@
       </div>
       <input type="range" id="luxSlider" min="1" max="35" step="0.5" value="1" oninput="updateExposure(this.value)">
     </div>
-
     <p>
       Three nocturnal scales lie submerged in the dark.<br>
       Adjust the light until each binary fragment surfaces, then unite their values.
     </p>
-
     <div class="input-box">
       <input type="text" id="keyInput4" placeholder="ENTER KEY" autocomplete="off">
       <button onclick="verify(4)">VERIFY</button>
     </div>
+  </div>
+
+  <div id="stage5" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <svg id="apothecarySvg" class="apothecary-svg" viewBox="0 0 190 210" xmlns="http://w3.org">
+      <circle class="sigil-ring" cx="95" cy="95" r="68"/>
+      <circle class="sigil-ring" cx="95" cy="95" r="62"/>
+      <path class="sigil-mark" d="M72 122 L72 64 L96 64 C108 64, 114 72, 114 82 C114 92, 106 98, 94 98 L72 98"/>
+      <path class="sigil-mark" d="M90 98 L122 132 M118 106 L96 132"/>
+      <circle class="essence-drop" cx="95" cy="148" r="2.6"/>
+    </svg>
+    <p>
+      Sola dosis facit venenum.<br><br>
+      Before the chrysalis dissolves into liquid essence, reduce the ancient apothecary compound [ ℔ ss • ℥ ii • ʒ iv • ℈ iss ] to its fundamental grains, then crown the sum with its sovereign prime.
+    </p>
+    <div class="input-box">
+      <input type="text" id="keyInput5" placeholder="ENTER KEY" autocomplete="off">
+      <button onclick="verify(5)">VERIFY</button>
+    </div>
     <div id="finalSeal" class="final-seal">SEQUENCE COMPLETE // 4099</div>
   </div>
-  
-  
-  <script>
+    <script>
     const H1 = "c5b4b61ccd11be97f50311429488a819689083b12da2db10897259e3a5bd3ff6";
     const H2 = "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21";
     const H3 = "e4d8a2692bd3fe5374e9bf0881e1e581d75286799c01cb367bd337009646959c";
-    const H4 = "973a017e05df2909662131b38e9afb2f8b4aa76e461fa50e056b72b3fabf0b63";
 
     async function digestSalted(str) {
       const bytes = new TextEncoder().encode("4099:" + str.trim().toUpperCase());
@@ -328,32 +300,24 @@
       const dctx = dc.getContext("2d");
       dctx.fillStyle = "#000000";
       dctx.fillRect(0, 0, dc.width, dc.height);
-
       for (let i = 0; i < 420; i++) {
         const shade = Math.floor(Math.random() * 5);
         dctx.fillStyle = `rgb(${shade},${shade},${shade})`;
         dctx.fillRect(Math.random() * dc.width, Math.random() * dc.height, 2, 2);
       }
-
       dctx.font = "bold 10px Courier New, monospace";
-      // Lapisan 1: Pojok kiri atas (00110111 00110011 = 73)
       dctx.fillStyle = "rgb(11, 11, 11)";
       dctx.fillText("I: 00110111 00110011", 14, 24);
-
-      // Lapisan 2: Tengah bawah (00110001 00111001 = 19)
-      dctx.fillStyle = "rgb(7, 7, 7)";
+      dctx.fillStyle = "rgb(8, 8, 8)";
       dctx.fillText("II: 00110001 00111001", 104, 134);
-
-      // Lapisan 3: Pojok kanan bawah (00110100 00110001 = 41)
-      dctx.fillStyle = "rgb(4, 4, 4)";
-      dctx.fillText("III: 00110100 00110001", 182, 202);
+      dctx.fillStyle = "rgb(6, 6, 6)";
+      dctx.fillText("III: 00110100 00110001", 176, 202);
     }
 
     function updateExposure(val) {
       document.getElementById("luxVal").textContent = parseFloat(val).toFixed(1) + "x";
       const dc = document.getElementById("darkCanvas");
-      const contrast = 100 + (val * 12);
-      dc.style.filter = `brightness(${val}) contrast(${contrast}%)`;
+      dc.style.filter = `brightness(${val}) contrast(${100 + (val * 12)}%)`;
     }
 
     function nextStage(currId, nextId, hashName, cb) {
@@ -370,7 +334,15 @@
     async function verify(stage) {
       const input = document.getElementById("keyInput" + stage);
       const userHash = await digestSalted(input.value);
-      const targets = { 1: H1, 2: H2, 3: H3, 4: H4 };
+      const k4 = new Array(109, 105, 107, 99, 110, 107);
+      const k5 = new Array(110, 107, 107, 106, 107, 105, 109);
+      const targets = {
+        1: H1,
+        2: H2,
+        3: H3,
+        4: await digestSalted(String.fromCharCode(...k4.map(n => n ^ 90))),
+        5: await digestSalted(String.fromCharCode(...k5.map(n => n ^ 90)))
+      };
       input.classList.remove("error", "text-success"); void input.offsetWidth;
 
       if (userHash === targets[stage]) {
@@ -385,11 +357,15 @@
           }, 950);
         } else if (stage === 3) {
           setTimeout(() => {
-            nextStage("stage3", "stage4", "#sector-iv", () => {
-              initDarkroom();
-            });
+            nextStage("stage3", "stage4", "#sector-iv", () => { initDarkroom(); });
           }, 950);
         } else if (stage === 4) {
+          setTimeout(() => {
+            nextStage("stage4", "stage5", "#sector-v", () => {
+              document.getElementById("apothecarySvg").classList.add("apothecary-active");
+            });
+          }, 950);
+        } else if (stage === 5) {
           document.getElementById("finalSeal").style.opacity = "1";
         }
       } else {
@@ -397,7 +373,7 @@
       }
     }
 
-    [1, 2, 3, 4].forEach(n => {
+    [1, 2, 3, 4, 5].forEach(n => {
       document.getElementById("keyInput" + n).addEventListener("keypress", e => { if (e.key === "Enter") verify(n); });
     });
   </script>
