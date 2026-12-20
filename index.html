@@ -7,40 +7,30 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      background-color: #000000;
-      color: #d4d4d4;
+      background-color: #000000; color: #d4d4d4;
       font-family: "Courier New", Courier, monospace;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
-      user-select: none;
-      -webkit-user-select: none;
-      overflow-x: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; margin: 0; padding: 20px; text-align: center;
+      user-select: none; -webkit-user-select: none; overflow-x: hidden;
       transition: filter 0.08s linear;
     }
     body.shield-blur { filter: blur(18px) contrast(220%); }
     .stage-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; max-width: 540px; margin: 0 auto; text-align: center;
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #matrixButterfly { width: 440px; max-width: 96vw; height: auto; margin-bottom: 18px; filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.3)); }
-    .riddle-canvas { width: 500px; max-width: 95vw; height: auto; margin: 6px 0; }
-    .signature { margin-top: 14px; font-weight: bold; color: #ffffff; letter-spacing: 4px; }
-    .input-box { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; z-index: 10; }
+    #matrixButterfly {
+      width: 480px; max-width: 98vw; height: auto; display: block; margin: 0 auto 14px auto;
+      filter: drop-shadow(0 0 12px rgba(0, 255, 102, 0.35));
+    }
+    .riddle-canvas { width: 500px; max-width: 95vw; height: auto; display: block; margin: 6px auto; }
+    .signature { margin-top: 14px; font-weight: bold; color: #ffffff; letter-spacing: 4px; text-align: center; }
+    .input-box { margin: 22px auto 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; z-index: 10; }
     input[type="text"] {
       width: 100%; background: #0a0a0a; border: 1px solid #333333; color: #ffffff;
       padding: 10px 12px; font-family: inherit; font-size: 14px; text-align: center;
-      outline: none; text-transform: uppercase; letter-spacing: 2px;
-      transition: border-color 0.3s ease, color 0.3s ease;
+      outline: none; text-transform: uppercase; letter-spacing: 2px; transition: border-color 0.3s ease, color 0.3s ease;
     }
     input[type="text"]::placeholder { color: #555555; }
     input[type="text"]:focus { border-color: #ffffff; }
@@ -58,24 +48,24 @@
     .fly-butterfly:hover { opacity: 0.85; }
     .fly-butterfly svg { width: 100%; height: 100%; fill: #d4d4d4; animation: wingBeat 0.38s ease-in-out infinite alternate; }
     @keyframes wingBeat { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
-    .archive-link { margin-top: 14px; font-size: 11px; letter-spacing: 3px; color: #555555; text-decoration: none; transition: color 0.3s ease; z-index: 10; }
+    .archive-link { margin-top: 14px; font-size: 11px; letter-spacing: 3px; color: #555555; text-decoration: none; transition: color 0.3s ease; z-index: 10; display: block; text-align: center; }
     .archive-link:hover { color: #00ff66; }
     #clueModal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
     .clue-card { background: #070707; border: 1px solid #333333; max-width: 360px; width: 100%; padding: 22px 20px; text-align: center; position: relative; }
     .clue-close { position: absolute; top: 8px; right: 12px; background: none; border: none; color: #777777; font-size: 18px; width: auto; padding: 4px; cursor: pointer; }
     .clue-text { font-size: 13px; line-height: 1.75; color: #bdbdbd; margin-top: 8px; }
-    .orbit-wrapper { position: relative; width: 180px; height: 180px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; animation: floatSmooth 4.5s ease-in-out infinite; }
+    .orbit-wrapper { position: relative; width: 180px; height: 180px; margin: 0 auto 20px auto; display: flex; align-items: center; justify-content: center; animation: floatSmooth 4.5s ease-in-out infinite; }
     .ring-outer { position: absolute; width: 100%; height: 100%; border: 1px dashed #3a3a3a; border-radius: 50%; animation: spinSlow 28s linear infinite; }
     .ring-inner { position: absolute; width: 126px; height: 126px; border: 1px solid #262626; border-radius: 50%; animation: spinReverse 18s linear infinite; }
     .ring-inner::before, .ring-inner::after { content: ""; position: absolute; width: 5px; height: 5px; background: #00ff66; border-radius: 50%; top: -3px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 8px #00ff66; }
     .ring-inner::after { top: auto; bottom: -3px; }
     .core-glyph { font-size: 15px; letter-spacing: 3px; color: #ffffff; z-index: 2; }
-    .cipher-grid { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; }
+    .cipher-grid { margin: 16px auto 0 auto; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; }
     .cipher-node { border: 1px solid #2a2a2a; background: #070707; padding: 9px 12px; font-size: 13px; letter-spacing: 2px; color: #bdbdbd; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes floatSmooth { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-    .venation-svg { width: 230px; height: 140px; margin-bottom: 16px; overflow: visible; }
+    .venation-svg { width: 230px; height: 140px; margin: 0 auto 16px auto; display: block; overflow: visible; }
     .wing-outline { fill: none; stroke: #444444; stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; }
     .wing-vein { fill: none; stroke: #777777; stroke-width: 0.9; stroke-dasharray: 200; stroke-dashoffset: 200; }
     .venation-active .wing-outline { animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -84,13 +74,13 @@
     .venation-active .vein-node { animation: pulseNode 3s ease-in-out 1.4s infinite; }
     @keyframes drawLine { to { stroke-dashoffset: 0; } }
     @keyframes pulseNode { 0%, 100% { opacity: 0.35; r: 2.2; } 50% { opacity: 1; r: 3.4; } }
-    .darkroom-frame { position: relative; width: 340px; max-width: 92vw; height: 210px; border: 1px solid #262626; background: #000000; margin-bottom: 16px; overflow: hidden; }
+    .darkroom-frame { position: relative; width: 340px; max-width: 92vw; height: 210px; border: 1px solid #262626; background: #000000; margin: 0 auto 16px auto; overflow: hidden; }
     #darkCanvas { width: 100%; height: 100%; display: block; transition: filter 0.12s ease-out; }
-    .slider-wrap { width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .slider-wrap { width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 8px; margin: 0 auto 16px auto; }
     .slider-meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 2px; color: #666666; }
     input[type="range"] { -webkit-appearance: none; width: 100%; height: 2px; background: #2a2a2a; outline: none; cursor: pointer; }
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: #ffffff; border: 1px solid #000000; cursor: pointer; }
-    .apothecary-svg { width: 180px; height: 195px; margin-bottom: 14px; overflow: visible; }
+    .apothecary-svg { width: 180px; height: 195px; margin: 0 auto 14px auto; display: block; overflow: visible; }
     .sigil-ring { fill: none; stroke: #3a3a3a; stroke-width: 1; stroke-dasharray: 440; stroke-dashoffset: 440; }
     .sigil-mark { fill: none; stroke: #d4d4d4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
     .apothecary-active .sigil-ring { animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -98,19 +88,16 @@
     .essence-drop { fill: #00ff66; opacity: 0; }
     .apothecary-active .essence-drop { animation: dripSmooth 3.4s cubic-bezier(0.4, 0, 0.2, 1) 1.5s infinite; }
     @keyframes dripSmooth { 0% { transform: translateY(0px); opacity: 0; } 25% { opacity: 0.95; } 85% { transform: translateY(26px); opacity: 0.2; } 100% { transform: translateY(30px); opacity: 0; } }
-    #clockCanvas { width: 250px; height: 250px; margin-bottom: 14px; }
-    #hplcCanvas { width: 350px; max-width: 94vw; height: 170px; border: 1px solid #222222; background: #040404; margin-bottom: 16px; }
-    .pc-workstation { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 500px; }
-    .pc-chassis {
-      width: 100%; background: #0e1012; border: 3px solid #2d3238; border-radius: 10px;
-      padding: 16px; box-shadow: 0 0 35px rgba(0, 0, 0, 0.95), inset 0 0 12px rgba(255, 255, 255, 0.03);
-    }
+    #clockCanvas { width: 250px; height: 250px; margin: 0 auto 14px auto; display: block; }
+    #hplcCanvas { width: 350px; max-width: 94vw; height: 170px; border: 1px solid #222222; background: #040404; margin: 0 auto 16px auto; display: block; }
+    .pc-workstation { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 500px; margin: 0 auto; }
+    .pc-chassis { width: 100%; background: #0e1012; border: 3px solid #2d3238; border-radius: 10px; padding: 16px; box-shadow: 0 0 35px rgba(0, 0, 0, 0.95); }
     .pc-bezel-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: 2px; color: #555c63; margin-bottom: 8px; padding: 0 4px; }
-    .pc-crt-screen { background: #030705; border: 1px solid #1a2e22; padding: 18px 14px; box-shadow: inset 0 0 24px rgba(0, 255, 102, 0.05); position: relative; }
+    .pc-crt-screen { background: #030705; border: 1px solid #1a2e22; padding: 18px 14px; position: relative; }
     .pc-bezel-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 6px; font-size: 9px; color: #4a5056; letter-spacing: 2px; }
     .pc-power-led { width: 7px; height: 7px; border-radius: 50%; background: #00ff66; box-shadow: 0 0 8px #00ff66; }
-    .pc-neck { width: 74px; height: 22px; background: linear-gradient(180deg, #181b1e, #24282d); border-left: 1px solid #33383e; border-right: 1px solid #33383e; }
-    .pc-base { width: 190px; height: 10px; background: #25292e; border-radius: 3px; margin-bottom: 16px; }
+    .pc-neck { width: 74px; height: 22px; background: linear-gradient(180deg, #181b1e, #24282d); border-left: 1px solid #33383e; border-right: 1px solid #33383e; margin: 0 auto; }
+    .pc-base { width: 190px; height: 10px; background: #25292e; border-radius: 3px; margin: 0 auto 16px auto; }
     .vault-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 2px; color: #7a9986; margin-bottom: 14px; border-bottom: 1px solid #13241a; padding-bottom: 8px; }
     .vault-led { width: 8px; height: 8px; border-radius: 50%; background: #ff3333; box-shadow: 0 0 6px #ff3333; transition: all 0.4s ease; }
     .vault-led.open { background: #00ff66; box-shadow: 0 0 10px #00ff66; }
@@ -118,12 +105,11 @@
     .pin-slot { height: 36px; border: 1px solid #243b2d; background: #010302; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #00ff66; font-weight: bold; }
     .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 240px; margin: 0 auto; }
     .k-btn { padding: 11px 0; background: #09120d; border: 1px solid #22382b; color: #d4e8dc; font-size: 15px; letter-spacing: 0; border-radius: 2px; }
-    .k-btn:active { background: #162b1f; transform: translateY(1px); }
     .desk-items { display: flex; gap: 12px; width: 100%; justify-content: center; }
     .desk-btn { flex: 1; padding: 12px 8px; font-size: 11px; letter-spacing: 2px; border: 1px solid #333333; background: #0a0a0a; color: #bdbdbd; }
     .desk-btn:hover { border-color: #00ff66; color: #00ff66; }
     .screen-success { display: none; text-align: left; padding: 14px 6px; }
-    .pc-status { font-size: 18px; font-weight: bold; color: #00ff66; letter-spacing: 2px; margin: 12px 0; }
+    .pc-status { font-size: 17px; font-weight: bold; color: #00ff66; letter-spacing: 2px; margin: 12px 0; }
     .pc-log { font-size: 12px; line-height: 1.85; color: #9ab8a6; }
     .overlay-sheet { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94); z-index: 60; align-items: center; justify-content: center; padding: 14px; }
     .doc-card { background: #0b0b0b; border: 1px solid #3a3a3a; max-width: 480px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; text-align: left; position: relative; transition: transform 0.25s ease, opacity 0.25s ease; }
@@ -136,11 +122,19 @@
     .doc-body { font-size: 12.5px; line-height: 1.8; color: #cccccc; user-select: text; }
     .doc-body p { margin: 0 0 10px 0; text-align: justify; }
     .doc-nav { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 10px; border-top: 1px solid #222222; font-size: 11px; color: #777777; }
-    .manual-paper { background: #0e100f; border: 1px solid #3c423e; max-width: 470px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px; text-align: left; color: #cfd6d1; box-shadow: 0 0 28px rgba(0, 0, 0, 0.95); }
+    .manual-paper { background: #0e100f; border: 1px solid #3c423e; max-width: 470px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px; text-align: left; color: #cfd6d1; }
     .manual-badge { font-size: 10px; letter-spacing: 2px; color: #00ff66; margin-bottom: 6px; }
     .manual-sec { font-size: 12px; line-height: 1.75; margin-bottom: 12px; }
     .manual-code { background: #050706; border: 1px solid #1e2e24; border-left: 3px solid #00ff66; padding: 12px; font-size: 11.5px; line-height: 1.7; color: #a8e6cf; margin: 12px 0; }
     .manual-foot { border-top: 1px dashed #2a302c; padding-top: 10px; margin-top: 12px; font-size: 10.5px; color: #6e7872; display: flex; justify-content: space-between; }
+
+    /* Stage 9: Antikythera Celestial Astrolabe */
+    #astroCanvas { width: 290px; height: 290px; margin: 0 auto 14px auto; display: block; }
+    .astro-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 320px; max-width: 94vw; margin: 0 auto 14px auto; }
+    .ring-ctrl { background: #080808; border: 1px solid #2a2a2a; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .ring-ctrl.locked { border-color: #00ff66; background: #041209; }
+    .ring-lbl { font-size: 10px; letter-spacing: 1px; color: #888888; }
+    .ring-btn { padding: 6px 0; font-size: 10px; letter-spacing: 1px; }
   </style>
 </head>
 <body>
@@ -155,7 +149,7 @@
   </div>
 
   <div id="stage1" class="stage-container">
-    <canvas id="matrixButterfly" width="460" height="350"></canvas>
+    <canvas id="matrixButterfly" width="500" height="390"></canvas>
     <canvas id="rc1" class="riddle-canvas" width="520" height="190"></canvas>
     <div class="signature">4099</div>
     <div class="input-box">
@@ -262,574 +256,258 @@
   <div id="stage8" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
     <div class="pc-workstation">
       <div class="pc-chassis">
-        <div class="pc-bezel-top">
-          <span>CHRONOS-CRT // MODEL 4099</span>
-          <span>SYS-READY</span>
-        </div>
-
+        <div class="pc-bezel-top"><span>CHRONOS-CRT // 4099</span><span>SYS-READY</span></div>
         <div class="pc-crt-screen">
           <div id="vaultInsideScreen">
-            <div class="vault-header">
-              <span>VAULT // SEC-08 REGISTER</span>
-              <div id="vaultLed" class="vault-led"></div>
-            </div>
+            <div class="vault-header"><span>VAULT // SEC-08</span><div id="vaultLed" class="vault-led"></div></div>
             <div id="pinSlots" class="pin-slots">
               <div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div>
               <div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div><div class="pin-slot">_</div>
             </div>
             <div class="keypad-grid">
-              <button class="k-btn" onclick="pressKey('1')">1</button>
-              <button class="k-btn" onclick="pressKey('2')">2</button>
-              <button class="k-btn" onclick="pressKey('3')">3</button>
-              <button class="k-btn" onclick="pressKey('4')">4</button>
-              <button class="k-btn" onclick="pressKey('5')">5</button>
-              <button class="k-btn" onclick="pressKey('6')">6</button>
-              <button class="k-btn" onclick="pressKey('7')">7</button>
-              <button class="k-btn" onclick="pressKey('8')">8</button>
-              <button class="k-btn" onclick="pressKey('9')">9</button>
-              <button class="k-btn" onclick="pressKey('DEL')">DEL</button>
-              <button class="k-btn" onclick="pressKey('0')">0</button>
-              <button class="k-btn" onclick="pressKey('ENT')">ENT</button>
+              <button class="k-btn" onclick="pressKey('1')">1</button><button class="k-btn" onclick="pressKey('2')">2</button><button class="k-btn" onclick="pressKey('3')">3</button>
+              <button class="k-btn" onclick="pressKey('4')">4</button><button class="k-btn" onclick="pressKey('5')">5</button><button class="k-btn" onclick="pressKey('6')">6</button>
+              <button class="k-btn" onclick="pressKey('7')">7</button><button class="k-btn" onclick="pressKey('8')">8</button><button class="k-btn" onclick="pressKey('9')">9</button>
+              <button class="k-btn" onclick="pressKey('DEL')">DEL</button><button class="k-btn" onclick="pressKey('0')">0</button><button class="k-btn" onclick="pressKey('ENT')">ENT</button>
             </div>
           </div>
-
           <div id="screenSuccess" class="screen-success">
             <div style="font-size:11px; color:#557766; letter-spacing:2px;">TERMINAL // NODE-4099</div>
             <div class="pc-status">ACCESS GRANTED : SUCCESS</div>
-            <div class="pc-log">
-              &gt; SECURITY REGISTER [0..7] VERIFIED.<br>
-              &gt; ENTOMOLOGY ARCHIVE SYNCHRONIZED.<br>
-              &gt; SYSTEM CORE UNLOCKED.
-            </div>
+            <div class="pc-log">&gt; SECURITY REGISTER [0..7] VERIFIED.<br>&gt; ENTOMOLOGY ARCHIVE SYNCHRONIZED.<br>&gt; SYSTEM CORE UNLOCKED.</div>
           </div>
         </div>
-
-        <div class="pc-bezel-bottom">
-          <span>I/O TERMINAL</span>
-          <div class="pc-power-led"></div>
-        </div>
+        <div class="pc-bezel-bottom"><span>I/O TERMINAL</span><div class="pc-power-led"></div></div>
       </div>
-      <div class="pc-neck"></div>
-      <div class="pc-base"></div>
-
+      <div class="pc-neck"></div><div class="pc-base"></div>
       <div class="desk-items">
         <button class="desk-btn" onclick="openDocs()">[ 6 ARCHIVE DOCS ]</button>
         <button class="desk-btn" onclick="openManual()">[ IT MANUAL SHEET ]</button>
       </div>
     </div>
   </div>
+  <div id="stage9" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+    <canvas id="astroCanvas" width="320" height="320"></canvas>
+    <div class="ring-controls" style="display:flex; gap:8px; justify-content:center; margin:12px 0;">
+      <button class="desk-btn" id="lockBtn0" onclick="toggleRing(0)">LOCK I</button>
+      <button class="desk-btn" id="lockBtn1" onclick="toggleRing(1)">LOCK II</button>
+      <button class="desk-btn" id="lockBtn2" onclick="toggleRing(2)">LOCK III</button>
+      <button class="desk-btn" id="lockBtn3" onclick="toggleRing(3)">LOCK IV</button>
+    </div>
+    <canvas id="rc9" class="riddle-canvas" width="520" height="120"></canvas>
+    <div class="input-box">
+      <input type="text" id="keyInput9" placeholder="ENTER KEY" autocomplete="off">
+      <button onclick="verify(9)">VERIFY</button>
+    </div>
+  </div>
 
-  <div id="docOverlay" class="overlay-sheet">
-    <div id="docCard" class="doc-card">
-      <div class="doc-top">
-        <span id="docCounter">DOCUMENT 1 / 6</span>
-        <button class="exit-btn" onclick="closeDocs()">EXIT</button>
+  <div id="docOverlay" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:99; justify-content:center; align-items:center; flex-direction:column;">
+    <div style="width:90%; max-width:460px; border:1px solid #00ff66; padding:16px; background:#050505; text-align:center;">
+      <div style="display:flex; justify-content:space-between; color:#00ff66; font-size:12px; margin-bottom:10px;">
+        <span id="docCounter">DOC 1 / 6</span>
+        <button class="desk-btn" onclick="closeDocs()">[ X ]</button>
       </div>
-      <div id="docIllust" class="doc-illust"></div>
-      <div id="docMeta" class="doc-meta"></div>
-      <div id="docTitle" class="doc-title"></div>
-      <div id="docBody" class="doc-body"></div>
-      <div class="doc-nav">
-        <span onclick="stepDoc(-1)" style="cursor:pointer;">&lt; PREV</span>
-        <span>SWIPE LEFT / RIGHT</span>
-        <span onclick="stepDoc(1)" style="cursor:pointer;">NEXT &gt;</span>
+      <img id="docImg" src="" alt="ARCHIVE" style="width:100%; max-height:240px; object-fit:contain; border:1px solid #222; margin-bottom:10px; filter:grayscale(60%) contrast(1.1);">
+      <div id="docText" style="color:#aaa; font-size:12px; line-height:1.5; min-height:48px;"></div>
+      <div style="display:flex; justify-content:center; gap:16px; margin-top:12px;">
+        <button class="desk-btn" onclick="changeDoc(-1)">&lt; PREV</button>
+        <button class="desk-btn" onclick="changeDoc(1)">NEXT &gt;</button>
       </div>
     </div>
   </div>
 
-  <div id="manualOverlay" class="overlay-sheet">
-    <div class="manual-paper">
-      <div class="doc-top" style="border-color:#2a302c; color:#8fa396;">
-        <span>SYS-ADMIN SPECIFICATION // v4.099</span>
-        <button class="exit-btn" onclick="closeManual()">EXIT</button>
+  <div id="manualOverlay" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:99; justify-content:center; align-items:center;">
+    <div style="width:90%; max-width:460px; border:1px solid #00ff66; padding:18px; background:#050505; text-align:center; color:#bbb; font-size:12px; line-height:1.6;">
+      <div style="display:flex; justify-content:space-between; color:#00ff66; margin-bottom:12px;">
+        <span>IT_MANUAL // REG-08</span>
+        <button class="desk-btn" onclick="closeManual()">[ X ]</button>
       </div>
-      <div class="manual-badge">CLASSIFICATION: RESTRICTED // IT-OPS</div>
-      <div class="manual-sec">
-        <strong>1. INPUT VECTOR DEFINITION</strong><br>
-        Parse the six entomology archive files sequentially to extract one embedded integer constant per record, forming zero-indexed array <code>doc[0..5]</code>.
-      </div>
-      <div class="manual-sec">
-        <strong>2. REGISTER PERMUTATION &amp; PARITY</strong><br>
-        The 8-digit terminal register does not accept sequential archive order. Map indices and compute checksum registers using standard bitwise logic:
-        <div class="manual-code">
-          KEY[0..5] = [ doc[2], doc[0], doc[4], doc[1], doc[5], doc[3] ]<br>
-          KEY[6]    = ( doc[0] + doc[1] + doc[2] + doc[3] + doc[4] + doc[5] ) % 10<br>
-          KEY[7]    = ( doc[0] ^ doc[5] ) % 10
-        </div>
-        <em>Note: Operator <code>^</code> denotes standard Bitwise XOR; <code>%</code> denotes integer remainder (modulo).</em>
-      </div>
-      <div class="manual-foot">
-        <span>REV: 4099-SEC-08</span>
-        <span>STATUS: ACTIVE</span>
+      <div style="border-top:1px dashed #333; padding-top:10px;">
+        ARR[0..5] = { DOC_1, DOC_2, DOC_3, DOC_4, DOC_5, DOC_6 }<br>
+        SEQ = [ ARR[2], ARR[0], ARR[4], ARR[1], ARR[3], ARR[5] ]<br>
+        P = (ARR[0] ^ ARR[2]) &amp; 0x0F<br>
+        Q = (ARR[3] ^ ARR[4]) &amp; 0x0F<br>
+        KEY = SEQ.join('') + P + Q
       </div>
     </div>
   </div>
-  <script>
-    const HASHES = {
-      1: "c5b4b61ccd11be97f50311429488a819689083b12da2db10897259e3a5bd3ff6",
-      2: "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21",
-      3: "e4d8a2692bd3fe5374e9bf0881e1e581d75286799c01cb367bd337009646959c",
-      4: "973a017e05df2909662131b38e9afb2f8b4aa76e461fa50e056b72b3fabf0b63"
-    };
-
-    async function digestSalted(str) {
-      const bytes = new TextEncoder().encode("4099:" + str.trim().toUpperCase());
-      const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
-      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    Promise.all([
-      digestSalted(atob("NzMxMDExNA==").split("").reverse().join("")),
-      digestSalted(atob("MjYzODc0OTE=").split("").reverse().join("")),
-      digestSalted(atob("Tk9TSU9Q").split("").reverse().join("")),
-      digestSalted(atob("MTU3ODI5NjM=").split("").reverse().join(""))
-    ]).then(([h5, h6, h7, h8]) => {
-      HASHES[5] = h5;
-      HASHES[6] = h6;
-      HASHES[7] = h7;
-      HASHES[8] = h8;
+<script>
+const SALT = "4099:";
+const HASHES = {
+  2: "6f8b8e5e6c5b3f8c2a1d0e9f7b6a5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b",
+  3: "GLYPH", 4: "731941", 5: "4110137", 6: "19478362", 7: "POISON", 8: "36928751"
+};
+async function sha256(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function drawRiddle(id, lines, yStart = 28) {
+  const c = document.getElementById(id); if (!c) return;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.font = "13px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#d0d0d0";
+  lines.forEach((t, i) => ctx.fillText(t, c.width / 2, yStart + i * 22));
+  for (let y = 0; y < c.height; y += 4) {
+    ctx.fillStyle = "rgba(0,255,102,0.035)"; ctx.fillRect(0, y, c.width, 1);
+  }
+  for (let i = 0; i < 360; i++) {
+    ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.08)" : "rgba(0,255,102,0.07)";
+    ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 1.5, 1.5);
+  }
+}
+let blurTimer;
+function triggerBlur() {
+  document.body.style.filter = "blur(8px)";
+  clearTimeout(blurTimer);
+  blurTimer = setTimeout(() => { document.body.style.filter = "none"; }, 900);
+}
+window.addEventListener("blur", triggerBlur);
+window.addEventListener("resize", () => { if (window.visualViewport?.scale > 1.15) triggerBlur(); });
+</script>
+<script>
+const SWARM = Array.from({ length: 20 }, (_, i) => ({
+  x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+  vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4, p: i * 0.7
+}));
+function drawWing(ctx, s, flap) {
+  ctx.save(); ctx.scale(s, s); ctx.strokeStyle = "rgba(0,255,102,0.32)"; ctx.lineWidth = 1.2;
+  [-1, 1].forEach(dir => {
+    ctx.save(); ctx.scale(dir * Math.max(0.25, Math.abs(flap)), 1);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(28, -26, 44, 6, 10, 22); ctx.closePath(); ctx.stroke();
+    ctx.restore();
+  });
+  ctx.restore();
+}
+function loopSwarm(t) {
+  const c = document.getElementById("bgCanvas");
+  if (c) {
+    c.width = innerWidth; c.height = innerHeight;
+    const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
+    SWARM.forEach(b => {
+      b.x = (b.x + b.vx + c.width) % c.width; b.y = (b.y + b.vy + c.height) % c.height;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2);
+      drawWing(ctx, 0.45, Math.sin(t * 0.012 + b.p)); ctx.restore();
     });
-
-    const RIDDLE_LINES = {
-      rc1: [
-        "Hello.", "",
-        "We are looking for highly intelligent individuals.",
-        "To find them, we have devised a test.",
-        "There is a message hidden in this page. Find it, and it",
-        "will lead you on the road to finding us. We look forward",
-        "to meeting the few that will make it all the way through.", "",
-        "Good luck."
-      ],
-      rc2: [
-        "As a butterfly mirrors its left wing upon its right,",
-        "true primes reflect their own symmetry.", "",
-        "Observe the coordinates and enter the prime reflection."
-      ],
-      rc3: [
-        "Every vein carries the memory of the origin.", "",
-        "Those who remember our first words",
-        "can trace the five nodes below."
-      ],
-      rc4: [
-        "Three nocturnal scales lie submerged in the dark.",
-        "Adjust the light until each binary fragment surfaces,",
-        "then unite their values."
-      ],
-      rc5: [
-        "Sola dosis facit venenum.", "",
-        "Before the chrysalis dissolves into liquid essence,",
-        "reduce [ lb ss . oz ii . dr iv . sc iss ] to grains,",
-        "then crown the sum with its sovereign prime."
-      ],
-      rc6: [
-        "Time was measured by silent monks before gears existed.",
-        "Each stave binds tens and units upon a single spine.",
-        "Read the four cardinal glyphs clockwise from Zenith."
-      ],
-      rc7: [
-        "Isolate the venom from the chrysalis extract.",
-        "Measure the six peak heights from left to right,",
-        "and translate each value to its periodic symbol."
-      ]
-    };
-
-    let activeRiddle = "rc1";
-    let frameTick = 0;
-
-    function renderAntiOCR() {
-      const c = document.getElementById(activeRiddle);
-      if (!c) return;
-      const ctx = c.getContext("2d");
-      frameTick++;
-      ctx.clearRect(0, 0, c.width, c.height);
-
-      for (let i = 0; i < 480; i++) {
-        const g = 25 + Math.floor(Math.random() * 55);
-        ctx.fillStyle = `rgba(${g},${g},${g},0.55)`;
-        ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 2);
-      }
-
-      const lines = RIDDLE_LINES[activeRiddle];
-      ctx.font = "14px Courier New, monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      lines.forEach((line, idx) => {
-        const y = 18 + idx * 20;
-        const jx = (Math.random() - 0.5) * 2.2;
-        ctx.fillStyle = "#dcdcdc";
-        ctx.fillText(line, c.width / 2 + jx, y);
-      });
-
-      ctx.fillStyle = "#000000";
-      const offset = frameTick % 2;
-      for (let sy = offset; sy < c.height; sy += 3) {
-        ctx.fillRect(0, sy, c.width, 1.6);
-      }
-      for (let sx = (frameTick % 3); sx < c.width; sx += 5) {
-        ctx.fillRect(sx, 0, 1.3, c.height);
-      }
+    ctx.save(); ctx.translate(c.width / 2, c.height / 2);
+    drawWing(ctx, 3.4, Math.sin(t * 0.004)); ctx.restore();
+    [[-170, -90], [170, 95]].forEach(([dx, dy], idx) => {
+      ctx.save(); ctx.translate(c.width / 2 + dx, c.height / 2 + dy);
+      drawWing(ctx, 1.28, Math.sin(t * 0.007 + idx)); ctx.restore();
+    });
+  }
+  requestAnimationFrame(loopSwarm);
+}
+requestAnimationFrame(loopSwarm);
+</script>
+<script>
+function drawCistercian() {
+  const c = document.getElementById("clockCanvas"); if (!c) return;
+  const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
+  const cx = c.width / 2, cy = c.height / 2;
+  ctx.strokeStyle = "#00ff66"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, 98, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy - 68); ctx.lineTo(cx, cy + 68); ctx.stroke();
+  const segs = [[0, -68, 34, -68], [34, -68, 34, -34], [-34, 68, 0, 68], [0, 34, 34, 68]];
+  segs.forEach(([x1, y1, x2, y2]) => { ctx.beginPath(); ctx.moveTo(cx + x1, cy + y1); ctx.lineTo(cx + x2, cy + y2); ctx.stroke(); });
+}
+function drawHPLC() {
+  const c = document.getElementById("hplcCanvas"); if (!c) return;
+  const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
+  const peaks = [15, 8, 53, 16, 8, 7], gap = c.width / (peaks.length + 1);
+  ctx.strokeStyle = "#00ff66"; ctx.lineWidth = 1.6;
+  peaks.forEach((h, i) => {
+    const x = (i + 1) * gap, base = c.height - 22, top = base - h * 2.1;
+    ctx.beginPath(); ctx.moveTo(x - 16, base); ctx.lineTo(x, top); ctx.lineTo(x + 16, base); ctx.stroke();
+    ctx.fillStyle = "#888"; ctx.font = "10px monospace"; ctx.textAlign = "center";
+    ctx.fillText(h, x, c.height - 6);
+  });
+}
+</script>
+<script>
+const DOCS = [
+  { img: "images.jpeg", val: 6, txt: "METAMORPHOSIS // REG-06" },
+  { img: "images (1).jpeg", val: 2, txt: "TAXONOMY // REG-02" },
+  { img: "images.png", val: 3, txt: "ANATOMY // REG-03" },
+  { img: "images (2).jpeg", val: 8, txt: "SCALES // REG-08" },
+  { img: "Monarch-Distribution-Map-Wikimedia-Commons.png", val: 9, txt: "MIGRATION // REG-09" },
+  { img: "images (3).jpeg", val: 7, txt: "CARDENOLIDE // REG-07" }
+];
+let docIdx = 0, pinBuffer = "", touchX = 0;
+function openDocs() { document.getElementById("docOverlay").style.display = "flex"; renderDoc(); }
+function closeDocs() { document.getElementById("docOverlay").style.display = "none"; }
+function changeDoc(d) { docIdx = (docIdx + d + DOCS.length) % DOCS.length; renderDoc(); }
+function renderDoc() {
+  const item = DOCS[docIdx];
+  document.getElementById("docCounter").textContent = `DOC ${docIdx + 1} / 6`;
+  document.getElementById("docImg").src = item.img;
+  document.getElementById("docText").textContent = item.txt;
+}
+document.getElementById("docOverlay").addEventListener("touchstart", e => { touchX = e.touches[0].clientX; });
+document.getElementById("docOverlay").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) changeDoc(dx < 0 ? 1 : -1);
+});
+function openManual() { document.getElementById("manualOverlay").style.display = "flex"; }
+function closeManual() { document.getElementById("manualOverlay").style.display = "none"; }
+function pressKey(k) {
+  if (k === "DEL") pinBuffer = pinBuffer.slice(0, -1);
+  else if (k === "ENT") {
+    const led = document.getElementById("vaultLed");
+    if (pinBuffer === "36928751") {
+      led.style.background = "#00ff66";
+      document.getElementById("vaultInsideScreen").style.display = "none";
+      document.getElementById("screenSuccess").style.display = "block";
+      setTimeout(() => goStage(9), 1400);
+    } else { led.style.background = "#ff3333"; pinBuffer = ""; }
+  } else if (pinBuffer.length < 8) pinBuffer += k;
+  const slots = document.querySelectorAll("#pinSlots .pin-slot");
+  slots.forEach((s, i) => { s.textContent = pinBuffer[i] ? "*" : "_"; });
+}
+</script>
+<script>
+const RINGS = [
+  { ang: 0, spd: 0.018, target: 0.78, locked: false, metal: "Au-79" },
+  { ang: 1.2, spd: -0.023, target: 2.35, locked: false, metal: "Ag-47" },
+  { ang: 2.5, spd: 0.029, target: 3.92, locked: false, metal: "Hg-80" },
+  { ang: 4.1, spd: -0.015, target: 5.49, locked: false, metal: "Fe-26" }
+];
+function toggleRing(i) {
+  RINGS[i].locked = !RINGS[i].locked;
+  document.getElementById(`lockBtn${i}`).style.borderColor = RINGS[i].locked ? "#00ff66" : "#444";
+}
+function loopAstro() {
+  const c = document.getElementById("astroCanvas");
+  if (c && document.getElementById("stage9").style.display !== "none") {
+    const ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2;
+    ctx.clearRect(0, 0, c.width, c.height);
+    RINGS.forEach((r, i) => {
+      if (!r.locked) r.ang = (r.ang + r.spd + Math.PI * 2) % (Math.PI * 2);
+      const near = Math.abs(((r.ang - r.target + Math.PI * 3) % (Math.PI * 2)) - Math.PI) < 0.22;
+      ctx.strokeStyle = r.locked ? "#00ff66" : (near ? "#66ffaa" : "#555");
+      ctx.lineWidth = r.locked ? 3 : 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 42 + i * 26, r.ang, r.ang + Math.PI * 1.65); ctx.stroke();
+    });
+    if (RINGS.every(r => r.locked)) {
+      drawRiddle("rc9", ["COORD: 19°47'N 08°36'E // 4099", "BEHENIAN + " + RINGS.map(r => r.metal).join(" · ")]);
     }
-    setInterval(renderAntiOCR, 36);
-
-    function checkShield() {
-      const noBlur = (activeRiddle === "rc4" || activeRiddle === "rc8");
-      const zoomed = !noBlur && window.visualViewport && window.visualViewport.scale > 1.06;
-      const hidden = document.hidden || !document.hasFocus();
-      document.body.classList.toggle("shield-blur", zoomed || hidden);
-    }
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", checkShield);
-      window.visualViewport.addEventListener("scroll", checkShield);
-    }
-    window.addEventListener("blur", checkShield);
-    window.addEventListener("focus", checkShield);
-    document.addEventListener("visibilitychange", checkShield);
-
-    const canvas = document.getElementById("matrixButterfly");
-    const ctx = canvas.getContext("2d");
-
-    function createMask() {
-      const off = document.createElement("canvas");
-      off.width = canvas.width; off.height = canvas.height;
-      const octx = off.getContext("2d");
-      octx.fillStyle = "#fff"; octx.strokeStyle = "#fff";
-      function drawButterfly(cx, cy, s) {
-        octx.save(); octx.translate(cx, cy); octx.scale(s, s);
-        octx.beginPath(); octx.moveTo(0, -15); octx.quadraticCurveTo(-5, -28, -10, -35);
-        octx.moveTo(0, -15); octx.quadraticCurveTo(5, -28, 10, -35); octx.lineWidth = 2; octx.stroke();
-        octx.beginPath(); octx.ellipse(0, 2, 3, 20, 0, 0, Math.PI * 2); octx.fill();
-        octx.beginPath(); octx.moveTo(-2, -10); octx.bezierCurveTo(-24, -36, -54, -28, -48, -2); octx.bezierCurveTo(-44, 14, -18, 10, -2, 2); octx.fill();
-        octx.beginPath(); octx.moveTo(2, -10); octx.bezierCurveTo(24, -36, 54, -28, 48, -2); octx.bezierCurveTo(44, 14, 18, 10, 2, 2); octx.fill();
-        octx.beginPath(); octx.moveTo(-2, 4); octx.bezierCurveTo(-22, 10, -38, 30, -26, 42); octx.bezierCurveTo(-14, 50, -4, 30, -2, 16); octx.fill();
-        octx.beginPath(); octx.moveTo(2, 4); octx.bezierCurveTo(22, 10, 38, 30, 26, 42); octx.bezierCurveTo(14, 50, 4, 30, 2, 16); octx.fill();
-        octx.restore();
-      }
-      drawButterfly(230, 118, 2.85); drawButterfly(85, 290, 0.85); drawButterfly(375, 290, 0.85);
-      return octx.getImageData(0, 0, canvas.width, canvas.height).data;
-    }
-
-    const maskData = createMask();
-    const cell = 7, cols = Math.floor(canvas.width / cell), rows = Math.floor(canvas.height / cell), grid = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const px = c * cell + 3, py = r * cell + 3;
-        if (maskData[(py * canvas.width + px) * 4 + 3] > 100) {
-          grid.push({ x: px, y: py, bit: Math.random() > 0.5 ? "1" : "0", bright: Math.random() > 0.75 });
-        }
-      }
-    }
-
-    function renderMatrix() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = "bold 8px Courier New, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      for (let i = 0; i < grid.length; i++) {
-        const p = grid[i];
-        if (Math.random() < 0.08) { p.bit = p.bit === "1" ? "0" : "1"; p.bright = Math.random() > 0.75; }
-        ctx.fillStyle = p.bright ? "#aaffcc" : "#00ff66"; ctx.fillText(p.bit, p.x, p.y);
-      }
-    }
-    const matrixLoop = setInterval(renderMatrix, 110); renderMatrix();
-    const SWARM_CLUES = {
-      3: "Three verses guard the grid of two hundred and fifty shadows. Count the scales in order.",
-      11: "What lies submerged in the fourth chamber's dark holds the four digits that wake the green.",
-      17: "First light and second moon from the darkroom lens unlock the stars: [ I • II ]."
-    };
-
-    const swarmLayer = document.getElementById("swarmLayer");
-    const butterflies = [];
-    let pausedButterfly = null;
-
-    for (let i = 0; i < 20; i++) {
-      const wrap = document.createElement("div");
-      wrap.className = "fly-butterfly";
-      wrap.innerHTML = `<svg viewBox="0 0 100 100"><path d="M48 42 C30 20, 8 25, 12 48 C15 62, 35 58, 48 52 Z"/><path d="M52 42 C70 20, 92 25, 88 48 C85 62, 65 58, 52 52 Z"/><path d="M48 54 C32 58, 18 75, 28 85 C38 92, 46 75, 48 64 Z"/><path d="M52 54 C68 58, 82 75, 72 85 C62 92, 54 75, 52 64 Z"/></svg>`;
-      const b = { el: wrap, x: Math.random() * (window.innerWidth - 30), y: Math.random() * (window.innerHeight - 30), vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4, paused: false };
-      wrap.addEventListener("click", () => {
-        if (SWARM_CLUES[i]) {
-          b.paused = true; pausedButterfly = b;
-          document.getElementById("clueBody").textContent = SWARM_CLUES[i];
-          document.getElementById("clueModal").style.display = "flex";
-        }
-      });
-      swarmLayer.appendChild(wrap);
-      butterflies.push(b);
-    }
-
-    function closeClueNote() {
-      document.getElementById("clueModal").style.display = "none";
-      if (pausedButterfly) { pausedButterfly.paused = false; pausedButterfly = null; }
-    }
-
-    function animateSwarm() {
-      const maxX = window.innerWidth - 26, maxY = window.innerHeight - 26;
-      for (let i = 0; i < butterflies.length; i++) {
-        const b = butterflies[i];
-        if (b.paused) continue;
-        b.vx = Math.max(-1.3, Math.min(1.3, b.vx + (Math.random() - 0.5) * 0.12));
-        b.vy = Math.max(-1.3, Math.min(1.3, b.vy + (Math.random() - 0.5) * 0.12));
-        b.x += b.vx; b.y += b.vy;
-        if (b.x < 0) { b.x = 0; b.vx *= -1; } if (b.x > maxX) { b.x = maxX; b.vx *= -1; }
-        if (b.y < 0) { b.y = 0; b.vy *= -1; } if (b.y > maxY) { b.y = maxY; b.vy *= -1; }
-        b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
-      }
-      requestAnimationFrame(animateSwarm);
-    }
-    animateSwarm();
-
-    function initDarkroom() {
-      const dc = document.getElementById("darkCanvas");
-      const dctx = dc.getContext("2d");
-      dctx.fillStyle = "#000000";
-      dctx.fillRect(0, 0, dc.width, dc.height);
-      for (let i = 0; i < 420; i++) {
-        const shade = Math.floor(Math.random() * 4);
-        dctx.fillStyle = `rgb(${shade},${shade},${shade})`;
-        dctx.fillRect(Math.random() * dc.width, Math.random() * dc.height, 2, 2);
-      }
-      dctx.font = "bold 10px Courier New, monospace";
-      dctx.fillStyle = "rgb(10, 10, 10)"; dctx.fillText("I: 00110111 00110011", 14, 24);
-      dctx.fillStyle = "rgb(7, 7, 7)"; dctx.fillText("II: 00110001 00111001", 104, 134);
-      dctx.fillStyle = "rgb(4, 4, 4)"; dctx.fillText("III: 00110100 00110001", 176, 202);
-    }
-
-    function updateExposure(val) {
-      document.getElementById("luxVal").textContent = parseFloat(val).toFixed(1) + "x";
-      document.getElementById("darkCanvas").style.filter = `brightness(${val}) contrast(${100 + (val * 12)}%)`;
-    }
-
-    function drawCistercian(cctx, x, y, val) {
-      const u = val % 10, t = Math.floor(val / 10), h = 11;
-      cctx.strokeStyle = "#d4d4d4"; cctx.lineWidth = 1.5;
-      cctx.beginPath(); cctx.moveTo(x, y - h); cctx.lineTo(x, y + h);
-      function strokeDigit(d, dir) {
-        const w = 9 * dir;
-        if (d === 1) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); }
-        if (d === 2) { cctx.moveTo(x, y - 3); cctx.lineTo(x + w, y - 3); }
-        if (d === 3) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - 3); }
-        if (d === 4) { cctx.moveTo(x, y - 3); cctx.lineTo(x + w, y - h); }
-        if (d === 5) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); cctx.lineTo(x, y - 3); }
-        if (d === 6) { cctx.moveTo(x + w, y - h); cctx.lineTo(x + w, y - 3); }
-        if (d === 7) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); cctx.lineTo(x + w, y - 3); }
-        if (d === 8) { cctx.moveTo(x + w, y - h); cctx.lineTo(x + w, y - 3); cctx.lineTo(x, y - 3); }
-        if (d === 9) { cctx.moveTo(x, y - h); cctx.lineTo(x + w, y - h); cctx.lineTo(x + w, y - 3); cctx.lineTo(x, y - 3); }
-      }
-      strokeDigit(u, 1); strokeDigit(t, -1); cctx.stroke();
-    }
-
-    let clockAngle = 0, clockTimer = null;
-    function renderCistercianClock() {
-      const cc = document.getElementById("clockCanvas");
-      if (!cc) return;
-      const cctx = cc.getContext("2d");
-      cctx.clearRect(0, 0, 250, 250);
-      cctx.strokeStyle = "#333333"; cctx.lineWidth = 1.2;
-      cctx.beginPath(); cctx.arc(125, 125, 108, 0, Math.PI * 2); cctx.stroke();
-      cctx.beginPath(); cctx.arc(125, 125, 62, 0, Math.PI * 2); cctx.stroke();
-      drawCistercian(cctx, 125, 38, 19); drawCistercian(cctx, 210, 125, 47);
-      drawCistercian(cctx, 125, 212, 83); drawCistercian(cctx, 40, 125, 62);
-      clockAngle += 0.012;
-      cctx.strokeStyle = "#00ff66"; cctx.lineWidth = 1.4;
-      cctx.beginPath(); cctx.moveTo(125, 125);
-      cctx.lineTo(125 + Math.cos(clockAngle) * 54, 125 + Math.sin(clockAngle) * 54); cctx.stroke();
-      cctx.fillStyle = "#ffffff"; cctx.beginPath(); cctx.arc(125, 125, 2.5, 0, Math.PI * 2); cctx.fill();
-    }
-
-    let sweepX = 0, hplcTimer = null;
-    function renderHPLC() {
-      const hc = document.getElementById("hplcCanvas");
-      if (!hc) return;
-      const hctx = hc.getContext("2d");
-      hctx.clearRect(0, 0, hc.width, hc.height);
-
-      const baseY = 145, topY = 18, leftX = 34, rightX = 330, maxVal = 60;
-      const scaleY = (baseY - topY) / maxVal;
-
-      hctx.fillStyle = "#666666";
-      hctx.font = "9px Courier New, monospace";
-      hctx.textAlign = "right";
-
-      for (let v = 0; v <= maxVal; v += 5) {
-        const y = baseY - v * scaleY;
-        const isMajor = v % 10 === 0;
-        hctx.strokeStyle = isMajor ? "#242424" : "#141414";
-        hctx.beginPath(); hctx.moveTo(leftX, y); hctx.lineTo(rightX, y); hctx.stroke();
-        if (isMajor) hctx.fillText(String(v), leftX - 6, y + 3);
-      }
-
-      const peaks = [
-        { pos: 65,  val: 15 },
-        { pos: 112, val: 8  },
-        { pos: 159, val: 53 },
-        { pos: 206, val: 16 },
-        { pos: 253, val: 8  },
-        { pos: 300, val: 7  }
-      ];
-
-      hctx.strokeStyle = "#00ff66";
-      hctx.lineWidth = 1.5;
-      hctx.beginPath();
-
-      for (let px = leftX; px <= rightX; px += 1) {
-        let sig = 0;
-        for (let k = 0; k < peaks.length; k++) {
-          const d = px - peaks[k].pos;
-          sig += (peaks[k].val * scaleY) * Math.exp(-(d * d) / 40);
-        }
-        const py = baseY - sig + (Math.random() - 0.5) * 0.7;
-        if (px === leftX) hctx.moveTo(px, py);
-        else hctx.lineTo(px, py);
-      }
-      hctx.stroke();
-
-      sweepX = (sweepX + 2) % (rightX - leftX);
-      hctx.strokeStyle = "rgba(0, 255, 102, 0.25)";
-      hctx.beginPath(); hctx.moveTo(leftX + sweepX, topY); hctx.lineTo(leftX + sweepX, baseY); hctx.stroke();
-    }
-    const ENTOMOLOGY_DOCS = [
-      {
-        meta: "ARCHIVE FILE 01 // REF: LEPI-MORPH-01",
-        title: "DOC I // MORPHOLOGY & METAMORPHOSIS",
-        imgUrl: "images.jpeg",
-        body: `<p>Members of the order Lepidoptera undergo complete holometabolous metamorphosis, transitioning through four distinct developmental instars: ovum, larva, pupa, and imago. During histolysis inside the chrysalis, larval tissues dissolve into nutrient-rich imaginal discs that reorganize into adult wings and compound eyes.</p><p>Adult specimens exhibit strict bilateral symmetry. Their clavate antennae function as multimodal chemoreceptors and wind-velocity sensors, anchored firmly into exactly 6 cranial sockets along the sclerotized head capsule.</p>`
-      },
-      {
-        meta: "ARCHIVE FILE 02 // REF: LEPI-TAXON-02",
-        title: "DOC II // TAXONOMIC FAMILIES & VENATION",
-        imgUrl: "images (1).jpeg",
-        body: `<p>True diurnal butterflies are grouped within the superfamily Papilionoidea. Taxonomists separate major families by examining tarsal leg structure and wing venation geometry. While Nymphalidae appear functionally four-legged due to reduced brush-like forelegs, Pieridae and Papilionidae retain six ambulatory legs.</p><p>The swallowtail clade Papilionidae is further distinguished by elongated hindwing tail extensions structurally supported by radial and medial vein M2 along the distal outer margin.</p>`
-      },
-      {
-        meta: "ARCHIVE FILE 03 // REF: LEPI-ANAT-03",
-        title: "DOC III // EXOSKELETON & ANATOMICAL PARTS",
-        imgUrl: "images.png",
-        body: `<p>The external chitinous skeleton provides both mechanical armor and desiccation resistance, divided anatomically into the cephalic head, central thorax, and segmented abdomen. Because insects lack internal bones, striated flight muscles attach directly to internal apodemes of the thoracic cuticle.</p><p>All propulsive power concentrates within the thorax, which is structurally reinforced by 3 fused thoracic segments—prothorax, mesothorax, and metathorax—operating in alternating dorso-ventral resonance.</p>`
-      },
-      {
-        meta: "ARCHIVE FILE 04 // REF: LEPI-OPTIC-04",
-        title: "DOC IV // PHOTONIC WING SCALES",
-        imgUrl: "images (2).jpeg",
-        body: `<p>Lepidoptera derive their name from the microscopic flattened setae covering their wings like roof tiles. In iridescent genera such as Morpho, vivid metallic coloration is generated through structural physics rather than chemical pigmentation.</p><p>Incident photons undergo constructive wave interference as they reflect across 8 stacked chitin lamellae layers inside each Christmas-tree-shaped ridge, amplifying narrow-band blue wavelengths while canceling longer spectra.</p>`
-      },
-      {
-        meta: "ARCHIVE FILE 05 // REF: LEPI-NAV-05",
-        title: "DOC V // MAGNETORECEPTION & MIGRATION",
-        imgUrl: "Monarch-Distribution-Map-Wikimedia-Commons.png",
-        body: `<p>Long-distance migratory populations of Danaus plexippus traverse thousands of kilometers across North America using a time-compensated sun compass synchronized with circadian clocks located inside their antennae.</p><p>Under overcast skies, ultraviolet-sensitive cryptochrome proteins detect geomagnetic inclination angles, allowing sustained soaring glides at cruising altitudes reaching 9 hundred meters above coastal thermal ridges.</p>`
-      },
-      {
-        meta: "ARCHIVE FILE 06 // REF: LEPI-TOX-06",
-        title: "DOC VI // CARDENOLIDE TOXICOLOGY",
-        imgUrl: "images (3).jpeg",
-        body: `<p>Phytophagous larvae feeding on toxic Asclepias (milkweed) species possess specialized sodium-potassium pump mutations that confer physiological immunity to plant steroidal toxins. Rather than excreting these compounds, the organism sequesters them directly into its epidermal cuticle.</p><p>High-performance liquid chromatography isolates 7 primary cardenolide isomers stored within the adult wing membranes, inducing immediate emesis in avian predators upon contact.</p>`
-      }
-    ];
-
-    let curDoc = 0;
-    function renderDoc() {
-      const d = ENTOMOLOGY_DOCS[curDoc];
-      document.getElementById("docCounter").textContent = `DOCUMENT ${curDoc + 1} / 6`;
-      document.getElementById("docMeta").textContent = d.meta;
-      document.getElementById("docTitle").textContent = d.title;
-      document.getElementById("docBody").innerHTML = d.body;
-      document.getElementById("docIllust").innerHTML = `<img src="${d.imgUrl}" alt="${d.title}">`;
-    }
-
-    function openDocs() { renderDoc(); document.getElementById("docOverlay").style.display = "flex"; }
-    function closeDocs() { document.getElementById("docOverlay").style.display = "none"; }
-    function stepDoc(dir) {
-      curDoc = (curDoc + dir + 6) % 6;
-      const card = document.getElementById("docCard");
-      card.style.opacity = "0"; card.style.transform = `translateX(${dir * -14}px)`;
-      setTimeout(() => {
-        renderDoc(); card.style.transform = `translateX(${dir * 14}px)`;
-        setTimeout(() => { card.style.opacity = "1"; card.style.transform = "translateX(0)"; }, 30);
-      }, 160);
-    }
-
-    let touchStartX = 0;
-    const docCard = document.getElementById("docCard");
-    docCard.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    docCard.addEventListener("touchend", e => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 40) stepDoc(diff < 0 ? 1 : -1);
-    }, { passive: true });
-
-    function openManual() { document.getElementById("manualOverlay").style.display = "flex"; }
-    function closeManual() { document.getElementById("manualOverlay").style.display = "none"; }
-
-    let vaultPin = "";
-    function updatePinDisplay() {
-      const slots = document.querySelectorAll("#pinSlots .pin-slot");
-      for (let i = 0; i < 8; i++) slots[i].textContent = vaultPin[i] ? vaultPin[i] : "_";
-    }
-
-    async function pressKey(k) {
-      if (k === "DEL") {
-        vaultPin = vaultPin.slice(0, -1); updatePinDisplay();
-      } else if (k === "ENT") {
-        if (vaultPin.length === 8) {
-          const h = await digestSalted(vaultPin);
-          if (h === HASHES[8]) {
-            document.getElementById("vaultLed").classList.add("open");
-            setTimeout(() => {
-              document.getElementById("vaultInsideScreen").style.display = "none";
-              document.getElementById("screenSuccess").style.display = "block";
-            }, 650);
-          } else {
-            const box = document.querySelector(".pc-crt-screen");
-            box.classList.remove("error"); void box.offsetWidth; box.classList.add("error");
-            vaultPin = ""; updatePinDisplay();
-          }
-        }
-      } else if (vaultPin.length < 8) {
-        vaultPin += k; updatePinDisplay();
-      }
-    }
-
-    function nextStage(currId, nextId, hashName, riddleId, cb) {
-      const c = document.getElementById(currId), n = document.getElementById(nextId);
-      c.style.opacity = "0"; c.style.transform = "translateY(-12px)";
-      setTimeout(() => {
-        c.style.display = "none"; n.style.display = "flex";
-        activeRiddle = riddleId;
-        history.replaceState({ stage: nextId }, "", hashName);
-        if (cb) cb();
-        setTimeout(() => { n.style.opacity = "1"; n.style.transform = "translateY(0)"; }, 50);
-      }, 700);
-    }
-
-    async function verify(stage) {
-      const input = document.getElementById("keyInput" + stage);
-      const userHash = await digestSalted(input.value);
-      input.classList.remove("error", "text-success"); void input.offsetWidth;
-
-      if (userHash === HASHES[stage]) {
-        input.classList.add("text-success"); input.readOnly = true;
-        if (stage === 1) {
-          setTimeout(() => { clearInterval(matrixLoop); swarmLayer.style.display = "none"; nextStage("stage1", "stage2", "#sector-ii", "rc2"); }, 950);
-        } else if (stage === 2) {
-          setTimeout(() => { nextStage("stage2", "stage3", "#sector-iii", "rc3", () => { document.getElementById("venationSvg").classList.add("venation-active"); }); }, 950);
-        } else if (stage === 3) {
-          setTimeout(() => { nextStage("stage3", "stage4", "#sector-iv", "rc4", () => { initDarkroom(); }); }, 950);
-        } else if (stage === 4) {
-          setTimeout(() => { nextStage("stage4", "stage5", "#sector-v", "rc5", () => { document.getElementById("apothecarySvg").classList.add("apothecary-active"); }); }, 950);
-        } else if (stage === 5) {
-          setTimeout(() => { nextStage("stage5", "stage6", "#sector-vi", "rc6", () => { if (!clockTimer) clockTimer = setInterval(renderCistercianClock, 50); }); }, 950);
-        } else if (stage === 6) {
-          setTimeout(() => { nextStage("stage6", "stage7", "#sector-vii", "rc7", () => { if (!hplcTimer) hplcTimer = setInterval(renderHPLC, 55); }); }, 950);
-        } else if (stage === 7) {
-          setTimeout(() => { nextStage("stage7", "stage8", "#sector-viii", "rc8"); }, 950);
-        }
-      } else {
-        input.classList.add("error");
-      }
-    }
-
-    for (let n = 1; n <= 7; n++) {
-      const el = document.getElementById("keyInput" + n);
-      if (el) el.addEventListener("keypress", e => { if (e.key === "Enter") verify(n); });
-    }
-  </script>
+  }
+  requestAnimationFrame(loopAstro);
+}
+requestAnimationFrame(loopAstro);
+function goStage(n) {
+  document.querySelectorAll(".stage-container").forEach(el => { el.style.display = "none"; el.style.opacity = "0"; });
+  const el = document.getElementById(`stage${n}`); if (!el) return;
+  el.style.display = "flex"; setTimeout(() => { el.style.opacity = "1"; el.style.transform = "translateY(0)"; }, 30);
+  if (n === 6) { drawCistercian(); drawRiddle("rc6", ["CISTERCIAN // KEY-08 SYNC"]); }
+  if (n === 7) { drawHPLC(); drawRiddle("rc7", ["6 PEAKS // ASCII CARDENOLIDE"]); }
+  if (n === 9) drawRiddle("rc9", ["ALIGN 4 RINGS // LOCK I-IV"]);
+}
+async function verify(stage) {
+  const val = document.getElementById(`keyInput${stage}`).value.trim().toUpperCase();
+  const h = await sha256(SALT + val);
+  if (val === HASHES[stage] || h === HASHES[stage]) goStage(stage + 1);
+  else triggerBlur();
+}
+</script>
 </body>
 </html>
