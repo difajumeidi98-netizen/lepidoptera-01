@@ -19,7 +19,12 @@
       padding: 20px;
       text-align: center;
       user-select: none;
+      -webkit-user-select: none;
       overflow-x: hidden;
+      transition: filter 0.08s linear;
+    }
+    body.shield-blur {
+      filter: blur(18px) contrast(220%);
     }
     .stage-container {
       display: flex;
@@ -30,15 +35,14 @@
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #matrixButterfly {
-      width: 440px;
-      max-width: 96vw;
-      height: auto;
-      margin-bottom: 22px;
+      width: 440px; max-width: 96vw; height: auto; margin-bottom: 18px;
       filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.3));
     }
-    p { max-width: 520px; line-height: 1.7; font-size: 14px; letter-spacing: 0.5px; margin: 0; }
-    .signature { margin-top: 20px; font-weight: bold; color: #ffffff; letter-spacing: 4px; }
-    .input-box { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; }
+    .riddle-canvas {
+      width: 500px; max-width: 95vw; height: auto; margin: 6px 0;
+    }
+    .signature { margin-top: 14px; font-weight: bold; color: #ffffff; letter-spacing: 4px; }
+    .input-box { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; }
     input[type="text"] {
       width: 100%; background: #0a0a0a; border: 1px solid #333333; color: #ffffff;
       padding: 10px 12px; font-family: inherit; font-size: 14px; text-align: center;
@@ -61,7 +65,7 @@
     .error { border-color: #ff3333 !important; color: #ff4444 !important; animation: shake 0.3s ease; }
     .text-success { color: #00ff66 !important; border-color: #333333 !important; }
     .orbit-wrapper {
-      position: relative; width: 190px; height: 190px; margin-bottom: 26px;
+      position: relative; width: 180px; height: 180px; margin-bottom: 20px;
       display: flex; align-items: center; justify-content: center;
       animation: floatSmooth 4.5s ease-in-out infinite;
     }
@@ -70,7 +74,7 @@
       border-radius: 50%; animation: spinSlow 28s linear infinite;
     }
     .ring-inner {
-      position: absolute; width: 134px; height: 134px; border: 1px solid #262626;
+      position: absolute; width: 126px; height: 126px; border: 1px solid #262626;
       border-radius: 50%; animation: spinReverse 18s linear infinite;
     }
     .ring-inner::before, .ring-inner::after {
@@ -79,16 +83,15 @@
     }
     .ring-inner::after { top: auto; bottom: -3px; }
     .core-glyph { font-size: 15px; letter-spacing: 3px; color: #ffffff; z-index: 2; }
-    .cipher-grid { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 520px; }
+    .cipher-grid { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; }
     .cipher-node {
-      border: 1px solid #2a2a2a; background: #070707; padding: 10px 13px;
-      font-size: 13px; letter-spacing: 2px; color: #bdbdbd; transition: transform 0.4s ease, border-color 0.4s ease;
+      border: 1px solid #2a2a2a; background: #070707; padding: 9px 12px;
+      font-size: 13px; letter-spacing: 2px; color: #bdbdbd;
     }
-    .cipher-node:hover { transform: translateY(-3px); border-color: #555555; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes floatSmooth { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-    .venation-svg { width: 240px; height: 150px; margin-bottom: 20px; overflow: visible; }
+    .venation-svg { width: 230px; height: 140px; margin-bottom: 16px; overflow: visible; }
     .wing-outline { fill: none; stroke: #444444; stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; }
     .wing-vein { fill: none; stroke: #777777; stroke-width: 0.9; stroke-dasharray: 200; stroke-dashoffset: 200; }
     .venation-active .wing-outline { animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -98,19 +101,18 @@
     @keyframes drawLine { to { stroke-dashoffset: 0; } }
     @keyframes pulseNode { 0%, 100% { opacity: 0.35; r: 2.2; } 50% { opacity: 1; r: 3.4; } }
     .darkroom-frame {
-      position: relative; width: 340px; max-width: 92vw; height: 220px;
-      border: 1px solid #262626; background: #000000; margin-bottom: 18px; overflow: hidden;
+      position: relative; width: 340px; max-width: 92vw; height: 210px;
+      border: 1px solid #262626; background: #000000; margin-bottom: 16px; overflow: hidden;
     }
     #darkCanvas { width: 100%; height: 100%; display: block; transition: filter 0.12s ease-out; }
-    .slider-wrap { width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+    .slider-wrap { width: 340px; max-width: 92vw; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
     .slider-meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 2px; color: #666666; }
     input[type="range"] { -webkit-appearance: none; width: 100%; height: 2px; background: #2a2a2a; outline: none; cursor: pointer; }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none; width: 14px; height: 14px; background: #ffffff;
-      border: 1px solid #000000; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
+      border: 1px solid #000000; cursor: pointer;
     }
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); background: #00ff66; }
-    .apothecary-svg { width: 190px; height: 210px; margin-bottom: 18px; overflow: visible; }
+    .apothecary-svg { width: 180px; height: 195px; margin-bottom: 14px; overflow: visible; }
     .sigil-ring { fill: none; stroke: #3a3a3a; stroke-width: 1; stroke-dasharray: 440; stroke-dashoffset: 440; }
     .sigil-mark { fill: none; stroke: #d4d4d4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
     .apothecary-active .sigil-ring { animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -123,7 +125,6 @@
       85% { transform: translateY(26px); opacity: 0.2; }
       100% { transform: translateY(30px); opacity: 0; }
     }
-    .final-seal { margin-top: 18px; font-size: 12px; letter-spacing: 3px; color: #00ff66; opacity: 0; transition: opacity 1s ease; }
   </style>
 </head>
 <body>
@@ -135,12 +136,7 @@
 
   <div id="stage1" class="stage-container">
     <canvas id="matrixButterfly" width="460" height="350"></canvas>
-    <p>
-      Hello.<br><br>
-      We are looking for highly intelligent individuals. To find them, we have devised a test.<br><br>
-      There is a message hidden in this page. Find it, and it will lead you on the road to finding us. We look forward to meeting the few that will make it all the way through.<br><br>
-      Good luck.
-    </p>
+    <canvas id="rc1" class="riddle-canvas" width="520" height="190"></canvas>
     <div class="signature">4099</div>
     <div class="input-box">
       <input type="text" id="keyInput1" placeholder="ENTER KEY" autocomplete="off">
@@ -154,10 +150,7 @@
       <div class="ring-inner"></div>
       <div class="core-glyph">4099</div>
     </div>
-    <p>
-      As a butterfly mirrors its left wing upon its right, true primes reflect their own symmetry.<br><br>
-      Observe the coordinates of the scales below and enter the mirrored prime reflection.
-    </p>
+    <canvas id="rc2" class="riddle-canvas" width="520" height="120"></canvas>
     <div class="cipher-grid">
       <div class="cipher-node">W-04 : 40</div>
       <div class="cipher-node">W-06 : 99</div>
@@ -184,10 +177,7 @@
       <circle class="vein-node" cx="210" cy="62" r="2.5"/>
       <circle class="vein-node" cx="198" cy="38" r="2.5"/>
     </svg>
-    <p>
-      Every vein carries the memory of the origin.<br><br>
-      Those who remember our first words can trace the five nodes below.
-    </p>
+    <canvas id="rc3" class="riddle-canvas" width="520" height="105"></canvas>
     <div class="cipher-grid">
       <div class="cipher-node">N1 [ 2 : 3 : 7 ]</div>
       <div class="cipher-node">N2 [ 3 : 14 : 1 ]</div>
@@ -202,7 +192,7 @@
   </div>
     <div id="stage4" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
     <div class="darkroom-frame">
-      <canvas id="darkCanvas" width="340" height="220"></canvas>
+      <canvas id="darkCanvas" width="340" height="210"></canvas>
     </div>
     <div class="slider-wrap">
       <div class="slider-meta">
@@ -211,10 +201,7 @@
       </div>
       <input type="range" id="luxSlider" min="1" max="35" step="0.5" value="1" oninput="updateExposure(this.value)">
     </div>
-    <p>
-      Three nocturnal scales lie submerged in the dark.<br>
-      Adjust the light until each binary fragment surfaces, then unite their values.
-    </p>
+    <canvas id="rc4" class="riddle-canvas" width="520" height="90"></canvas>
     <div class="input-box">
       <input type="text" id="keyInput4" placeholder="ENTER KEY" autocomplete="off">
       <button onclick="verify(4)">VERIFY</button>
@@ -229,20 +216,104 @@
       <path class="sigil-mark" d="M90 98 L122 132 M118 106 L96 132"/>
       <circle class="essence-drop" cx="95" cy="148" r="2.6"/>
     </svg>
-    <p>
-      Sola dosis facit venenum.<br><br>
-      Before the chrysalis dissolves into liquid essence, reduce the ancient apothecary compound [ ℔ ss • ℥ ii • ʒ iv • ℈ iss ] to its fundamental grains, then crown the sum with its sovereign prime.
-    </p>
+    <canvas id="rc5" class="riddle-canvas" width="520" height="135"></canvas>
     <div class="input-box">
       <input type="text" id="keyInput5" placeholder="ENTER KEY" autocomplete="off">
       <button onclick="verify(5)">VERIFY</button>
     </div>
-    <div id="finalSeal" class="final-seal">SEQUENCE COMPLETE // 4099</div>
   </div>
     <script>
-    const H1 = "c5b4b61ccd11be97f50311429488a819689083b12da2db10897259e3a5bd3ff6";
-    const H2 = "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21";
-    const H3 = "e4d8a2692bd3fe5374e9bf0881e1e581d75286799c01cb367bd337009646959c";
+    const HASHES = {
+      1: "c5b4b61ccd11be97f50311429488a819689083b12da2db10897259e3a5bd3ff6",
+      2: "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21",
+      3: "e4d8a2692bd3fe5374e9bf0881e1e581d75286799c01cb367bd337009646959c",
+      4: "973a017e05df2909662131b38e9afb2f8b4aa76e461fa50e056b72b3fabf0b63",
+      5: "4d4910878a8b218a91b8609c7224557941628b6910f29b9c8b680b8f093d816f"
+    };
+
+    const RIDDLE_LINES = {
+      rc1: [
+        "Hello.",
+        "",
+        "We are looking for highly intelligent individuals.",
+        "To find them, we have devised a test.",
+        "There is a message hidden in this page. Find it, and it",
+        "will lead you on the road to finding us. We look forward",
+        "to meeting the few that will make it all the way through.",
+        "",
+        "Good luck."
+      ],
+      rc2: [
+        "As a butterfly mirrors its left wing upon its right,",
+        "true primes reflect their own symmetry.",
+        "",
+        "Observe the coordinates and enter the prime reflection."
+      ],
+      rc3: [
+        "Every vein carries the memory of the origin.",
+        "",
+        "Those who remember our first words",
+        "can trace the five nodes below."
+      ],
+      rc4: [
+        "Three nocturnal scales lie submerged in the dark.",
+        "Adjust the light until each binary fragment surfaces,",
+        "then unite their values."
+      ],
+      rc5: [
+        "Sola dosis facit venenum.",
+        "",
+        "Before the chrysalis dissolves into liquid essence,",
+        "reduce [ lb ss . oz ii . dr iv . sc iss ] to grains,",
+        "then crown the sum with its sovereign prime."
+      ]
+    };
+
+    let activeRiddle = "rc1";
+    let scanPhase = 0;
+
+    function renderAntiOCR() {
+      const c = document.getElementById(activeRiddle);
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      // Lapisan mikro-noise bergerak halus (mengacaukan OCR & screenshot diam)
+      for (let i = 0; i < 160; i++) {
+        const g = 18 + Math.floor(Math.random() * 28);
+        ctx.fillStyle = `rgba(${g},${g},${g},0.45)`;
+        ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 1);
+      }
+
+      const lines = RIDDLE_LINES[activeRiddle];
+      ctx.font = "14px Courier New, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      lines.forEach((line, idx) => {
+        const y = 18 + idx * 20;
+        const jitterX = (Math.random() - 0.5) * 1.4;
+        ctx.fillStyle = "#d4d4d4";
+        ctx.fillText(line, c.width / 2 + jitterX, y);
+      });
+
+      // Scanline halus yang menyapu teks secara temporal
+      scanPhase = (scanPhase + 5) % c.height;
+      ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+      for (let sy = 0; sy < c.height; sy += 4) {
+        if ((sy + scanPhase) % 8 === 0) {
+          ctx.fillRect(0, sy, c.width, 1.5);
+        }
+      }
+    }
+    setInterval(renderAntiOCR, 55);
+
+    // Otomatis blur saat kehilangan fokus / screenshot sistem
+    window.addEventListener("blur", () => document.body.classList.add("shield-blur"));
+    window.addEventListener("focus", () => document.body.classList.remove("shield-blur"));
+    document.addEventListener("visibilitychange", () => {
+      document.body.classList.toggle("shield-blur", document.hidden);
+    });
 
     async function digestSalted(str) {
       const bytes = new TextEncoder().encode("4099:" + str.trim().toUpperCase());
@@ -320,11 +391,12 @@
       dc.style.filter = `brightness(${val}) contrast(${100 + (val * 12)}%)`;
     }
 
-    function nextStage(currId, nextId, hashName, cb) {
+    function nextStage(currId, nextId, hashName, riddleId, cb) {
       const c = document.getElementById(currId), n = document.getElementById(nextId);
       c.style.opacity = "0"; c.style.transform = "translateY(-12px)";
       setTimeout(() => {
         c.style.display = "none"; n.style.display = "flex";
+        activeRiddle = riddleId;
         history.replaceState({ stage: nextId }, "", hashName);
         if (cb) cb();
         setTimeout(() => { n.style.opacity = "1"; n.style.transform = "translateY(0)"; }, 50);
@@ -334,39 +406,28 @@
     async function verify(stage) {
       const input = document.getElementById("keyInput" + stage);
       const userHash = await digestSalted(input.value);
-      const k4 = new Array(109, 105, 107, 99, 110, 107);
-      const k5 = new Array(110, 107, 107, 106, 107, 105, 109);
-      const targets = {
-        1: H1,
-        2: H2,
-        3: H3,
-        4: await digestSalted(String.fromCharCode(...k4.map(n => n ^ 90))),
-        5: await digestSalted(String.fromCharCode(...k5.map(n => n ^ 90)))
-      };
       input.classList.remove("error", "text-success"); void input.offsetWidth;
 
-      if (userHash === targets[stage]) {
+      if (userHash === HASHES[stage]) {
         input.classList.add("text-success"); input.readOnly = true;
         if (stage === 1) {
-          setTimeout(() => { clearInterval(matrixLoop); nextStage("stage1", "stage2", "#sector-ii"); }, 950);
+          setTimeout(() => { clearInterval(matrixLoop); nextStage("stage1", "stage2", "#sector-ii", "rc2"); }, 950);
         } else if (stage === 2) {
           setTimeout(() => {
-            nextStage("stage2", "stage3", "#sector-iii", () => {
+            nextStage("stage2", "stage3", "#sector-iii", "rc3", () => {
               document.getElementById("venationSvg").classList.add("venation-active");
             });
           }, 950);
         } else if (stage === 3) {
           setTimeout(() => {
-            nextStage("stage3", "stage4", "#sector-iv", () => { initDarkroom(); });
+            nextStage("stage3", "stage4", "#sector-iv", "rc4", () => { initDarkroom(); });
           }, 950);
         } else if (stage === 4) {
           setTimeout(() => {
-            nextStage("stage4", "stage5", "#sector-v", () => {
+            nextStage("stage4", "stage5", "#sector-v", "rc5", () => {
               document.getElementById("apothecarySvg").classList.add("apothecary-active");
             });
           }, 950);
-        } else if (stage === 5) {
-          document.getElementById("finalSeal").style.opacity = "1";
         }
       } else {
         input.classList.add("error");
