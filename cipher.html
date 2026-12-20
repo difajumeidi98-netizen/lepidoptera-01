@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4099 // ARCHIVE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #000000;
+      color: #bdbdbd;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow-x: hidden;
+      transition: filter 0.08s linear;
+    }
+    body.shield-blur { filter: blur(18px) contrast(220%); }
+    .header-glyph {
+      font-size: 13px;
+      letter-spacing: 5px;
+      color: #666666;
+      margin-bottom: 18px;
+      animation: fadeIn 1.4s ease forwards;
+    }
+    .binary-matrix {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px 8px;
+      max-width: 740px;
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #1a1a1a;
+      background: #040404;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 600px) {
+      .binary-matrix { grid-template-columns: repeat(5, 1fr); gap: 6px 4px; padding: 10px; }
+    }
+    .b-cell {
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: #2c2c2c;
+      transition: color 1.2s ease, text-shadow 1.2s ease;
+    }
+    .b-cell.illuminated {
+      color: #00ff66;
+      text-shadow: 0 0 8px rgba(0, 255, 102, 0.55);
+      font-weight: bold;
+    }
+    .fragment-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .fragment-mask {
+      font-size: 18px;
+      letter-spacing: 6px;
+      color: #555555;
+      padding: 6px 14px;
+      border: 1px solid #222222;
+      background: #070707;
+      transition: color 0.6s ease, border-color 0.6s ease;
+    }
+    .fragment-mask.unlocked {
+      color: #00ff66;
+      border-color: #1f4d2e;
+      text-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
+    }
+    .fragment-input {
+      width: 110px;
+      background: #090909;
+      border: 1px solid #2e2e2e;
+      color: #ffffff;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      text-align: center;
+      letter-spacing: 4px;
+      outline: none;
+    }
+    .fragment-input:focus { border-color: #777777; }
+    .poem-panel {
+      max-width: 520px;
+      width: 100%;
+      min-height: 115px;
+      padding: 16px 20px;
+      border: 1px solid #1c1c1c;
+      background: #050505;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #9e9e9e;
+      font-style: italic;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .poem-panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .num-btn {
+      width: 46px;
+      height: 42px;
+      background: #0a0a0a;
+      border: 1px solid #333333;
+      color: #cccccc;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+    }
+    .num-btn:hover, .num-btn.active {
+      border-color: #ffffff;
+      color: #ffffff;
+      background: #141414;
+    }
+    .return-link {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #444444;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .return-link:hover { color: #999999; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div class="header-glyph">4099 // ARCHIVE</div>
+
+  <div id="binaryMatrix" class="binary-matrix"></div>
+
+  <div class="fragment-bar">
+    <div id="fragMask" class="fragment-mask">****</div>
+    <input type="text" id="fragInput" class="fragment-input" maxlength="4" placeholder="____" autocomplete="off" oninput="checkFragments(this.value)">
+  </div>
+
+  <div id="poemBox" class="poem-panel"></div>
+
+  <div class="btn-row">
+    <button class="num-btn" onclick="openPoem(1, this)">1</button>
+    <button class="num-btn" onclick="openPoem(2, this)">2</button>
+    <button class="num-btn" onclick="openPoem(3, this)">3</button>
+  </div>
+
+  <a href="index.html" class="return-link">RETURN</a>
+
+  <script>
+    const POEMS = {
+      1: "Silk woven in the silent dark, where shadow meets the moon,<br>The thirteenth wing awakens first beneath a silver rune.<br>Beside it, forty-seventh scale reflects the midnight dew,<br>Two whispers from the fourth abyss must bind the seal anew.",
+      2: "Upon the hundred-ninth vein, a powder pale as bone,<br>Then one-eight-two where crimson dust on fragile glass is sown.<br>No eye perceives the emerald spark until the twin pairs align,<br>Seek what the nocturnal lens revealed before the fourth design.",
+      3: "At two-three-four the final fold completes the winged birth,<br>Five scattered embers form the name that rises from the earth.<br>Unite the four dark digits first to wake the sleeping green,<br>Then read the five lit syllables to name what flies unseen."
+    };
+
+    const TARGET_SLOTS = {
+      12: "01001001",
+      46: "01001101",
+      108: "01000001",
+      181: "01000111",
+      233: "01001111"
+    };
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("4099-FRAG:" + str.trim()));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    let expectedFragHash = "";
+    sha256(String(7300 + 19)).then(h => { expectedFragHash = h; });
+
+    function randomByte() {
+      let s = "";
+      for (let i = 0; i < 8; i++) s += Math.random() > 0.5 ? "1" : "0";
+      return s;
+    }
+
+    const matrixEl = document.getElementById("binaryMatrix");
+    const cells = [];
+
+    for (let i = 0; i < 250; i++) {
+      const div = document.createElement("div");
+      div.className = "b-cell";
+      div.textContent = TARGET_SLOTS[i] ? TARGET_SLOTS[i] : randomByte();
+      matrixEl.appendChild(div);
+      cells.push(div);
+    }
+
+    function openPoem(num, btn) {
+      document.querySelectorAll(".num-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const box = document.getElementById("poemBox");
+      box.classList.remove("visible");
+      setTimeout(() => {
+        box.innerHTML = POEMS[num];
+        box.classList.add("visible");
+      }, 180);
+    }
+
+    async function checkFragments(val) {
+      const mask = document.getElementById("fragMask");
+      const clean = val.trim();
+      let display = "";
+      for (let i = 0; i < 4; i++) {
+        display += clean[i] ? clean[i] : "*";
+      }
+      mask.textContent = display;
+
+      if (clean.length === 4) {
+        const h = await sha256(clean);
+        if (h === expectedFragHash) {
+          mask.classList.add("unlocked");
+          document.getElementById("fragInput").readOnly = true;
+          Object.keys(TARGET_SLOTS).forEach(idx => {
+            cells[Number(idx)].classList.add("illuminated");
+          });
+        }
+      }
+    }
+
+    function checkShield() {
+      const zoomed = window.visualViewport && window.visualViewport.scale > 1.06;
+      const hidden = document.hidden || !document.hasFocus();
+      document.body.classList.toggle("shield-blur", zoomed || hidden);
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", checkShield);
+      window.visualViewport.addEventListener("scroll", checkShield);
+    }
+    window.addEventListener("blur", checkShield);
+    window.addEventListener("focus", checkShield);
+    document.addEventListener("visibilitychange", checkShield);
+  </script>
+</body>
+</html>
