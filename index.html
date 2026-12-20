@@ -38,7 +38,7 @@
     }
     .riddle-canvas { width: 500px; max-width: 95vw; height: auto; margin: 6px 0; }
     .signature { margin-top: 14px; font-weight: bold; color: #ffffff; letter-spacing: 4px; }
-    .input-box { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; }
+    .input-box { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px; z-index: 10; }
     input[type="text"] {
       width: 100%; background: #0a0a0a; border: 1px solid #333333; color: #ffffff;
       padding: 10px 12px; font-family: inherit; font-size: 14px; text-align: center;
@@ -60,6 +60,35 @@
     }
     .error { border-color: #ff3333 !important; color: #ff4444 !important; animation: shake 0.3s ease; }
     .text-success { color: #00ff66 !important; border-color: #333333 !important; }
+    #swarmLayer { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .fly-butterfly {
+      position: absolute; width: 24px; height: 24px; pointer-events: auto;
+      cursor: pointer; opacity: 0.42; transition: opacity 0.3s ease;
+    }
+    .fly-butterfly:hover { opacity: 0.85; }
+    .fly-butterfly svg { width: 100%; height: 100%; fill: #d4d4d4; animation: wingBeat 0.38s ease-in-out infinite alternate; }
+    @keyframes wingBeat { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+    .archive-link {
+      margin-top: 14px; font-size: 11px; letter-spacing: 3px; color: #555555;
+      text-decoration: none; transition: color 0.3s ease; z-index: 10;
+    }
+    .archive-link:hover { color: #00ff66; }
+    #clueModal {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
+      z-index: 50; align-items: center; justify-content: center; padding: 20px;
+      animation: fadeIn 0.35s ease;
+    }
+    .clue-card {
+      background: #070707; border: 1px solid #333333; max-width: 360px; width: 100%;
+      padding: 22px 20px; text-align: center; position: relative; box-shadow: 0 0 24px rgba(0, 0, 0, 0.9);
+    }
+    .clue-close {
+      position: absolute; top: 8px; right: 12px; background: none; border: none;
+      color: #777777; font-size: 18px; width: auto; padding: 4px; cursor: pointer;
+    }
+    .clue-close:hover { color: #ffffff; background: none; }
+    .clue-text { font-size: 13px; line-height: 1.75; color: #bdbdbd; letter-spacing: 0.5px; margin-top: 8px; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .orbit-wrapper {
       position: relative; width: 180px; height: 180px; margin-bottom: 20px;
       display: flex; align-items: center; justify-content: center;
@@ -120,10 +149,14 @@
 </head>
 <body>
 
-  <!-- 
-    THE FIRST STEP IS ALWAYS HIDDEN IN PLAIN SIGHT.
-    01001001 01001101 01000001 01000111 01001111
-  -->
+  <div id="swarmLayer"></div>
+
+  <div id="clueModal">
+    <div class="clue-card">
+      <button class="clue-close" onclick="closeClueNote()">×</button>
+      <div id="clueBody" class="clue-text"></div>
+    </div>
+  </div>
 
   <div id="stage1" class="stage-container">
     <canvas id="matrixButterfly" width="460" height="350"></canvas>
@@ -133,6 +166,7 @@
       <input type="text" id="keyInput1" placeholder="ENTER KEY" autocomplete="off">
       <button onclick="verify(1)">VERIFY</button>
     </div>
+    <a href="cipher.html" class="archive-link">01001100 01000101 01010000 01001001</a>
   </div>
 
   <div id="stage2" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
@@ -181,7 +215,7 @@
       <button onclick="verify(3)">VERIFY</button>
     </div>
   </div>
-    <div id="stage4" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
+  <div id="stage4" class="stage-container" style="display: none; opacity: 0; transform: translateY(12px);">
     <div class="darkroom-frame">
       <canvas id="darkCanvas" width="340" height="210"></canvas>
     </div>
@@ -222,7 +256,7 @@
       <button onclick="verify(6)">VERIFY</button>
     </div>
   </div>
-    <script>
+  <script>
     const HASHES = {
       1: "c5b4b61ccd11be97f50311429488a819689083b12da2db10897259e3a5bd3ff6",
       2: "1c9b16665300aa285b07df2596527b92b061d4ce6c991ff1377b9691fb4b9c21",
@@ -378,7 +412,73 @@
       }
     }
     const matrixLoop = setInterval(renderMatrix, 110); renderMatrix();
-          function initDarkroom() {
+    const SWARM_CLUES = {
+      3: "Three verses guard the grid of two hundred and fifty shadows. Count the scales in order.",
+      11: "What lies submerged in the fourth chamber's dark holds the four digits that wake the green.",
+      17: "First light and second moon from the darkroom lens unlock the stars: [ I • II ]."
+    };
+
+    const swarmLayer = document.getElementById("swarmLayer");
+    const butterflies = [];
+    let pausedButterfly = null;
+
+    for (let i = 0; i < 20; i++) {
+      const wrap = document.createElement("div");
+      wrap.className = "fly-butterfly";
+      wrap.innerHTML = `<svg viewBox="0 0 100 100"><path d="M48 42 C30 20, 8 25, 12 48 C15 62, 35 58, 48 52 Z"/><path d="M52 42 C70 20, 92 25, 88 48 C85 62, 65 58, 52 52 Z"/><path d="M48 54 C32 58, 18 75, 28 85 C38 92, 46 75, 48 64 Z"/><path d="M52 54 C68 58, 82 75, 72 85 C62 92, 54 75, 52 64 Z"/></svg>`;
+      const b = {
+        el: wrap,
+        x: Math.random() * (window.innerWidth - 30),
+        y: Math.random() * (window.innerHeight - 30),
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: (Math.random() - 0.5) * 1.4,
+        paused: false
+      };
+
+      wrap.addEventListener("click", () => {
+        if (SWARM_CLUES[i]) {
+          b.paused = true;
+          pausedButterfly = b;
+          document.getElementById("clueBody").textContent = SWARM_CLUES[i];
+          document.getElementById("clueModal").style.display = "flex";
+        }
+      });
+
+      swarmLayer.appendChild(wrap);
+      butterflies.push(b);
+    }
+
+    function closeClueNote() {
+      document.getElementById("clueModal").style.display = "none";
+      if (pausedButterfly) {
+        pausedButterfly.paused = false;
+        pausedButterfly = null;
+      }
+    }
+
+    function animateSwarm() {
+      const maxX = window.innerWidth - 26;
+      const maxY = window.innerHeight - 26;
+      for (let i = 0; i < butterflies.length; i++) {
+        const b = butterflies[i];
+        if (b.paused) continue;
+        b.vx += (Math.random() - 0.5) * 0.12;
+        b.vy += (Math.random() - 0.5) * 0.12;
+        b.vx = Math.max(-1.3, Math.min(1.3, b.vx));
+        b.vy = Math.max(-1.3, Math.min(1.3, b.vy));
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.x < 0) { b.x = 0; b.vx *= -1; }
+        if (b.x > maxX) { b.x = maxX; b.vx *= -1; }
+        if (b.y < 0) { b.y = 0; b.vy *= -1; }
+        if (b.y > maxY) { b.y = maxY; b.vy *= -1; }
+        b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
+      }
+      requestAnimationFrame(animateSwarm);
+    }
+    animateSwarm();
+
+    function initDarkroom() {
       const dc = document.getElementById("darkCanvas");
       const dctx = dc.getContext("2d");
       dctx.fillStyle = "#000000";
@@ -490,6 +590,7 @@
         if (stage === 1) {
           setTimeout(() => {
             clearInterval(matrixLoop);
+            swarmLayer.style.display = "none";
             nextStage("stage1", "stage2", "#sector-ii", "rc2");
           }, 950);
         } else if (stage === 2) {
